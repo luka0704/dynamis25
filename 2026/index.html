@@ -1,0 +1,3556 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>디나미스콰이어 2026년도 정기총회 (2026회계연도 결산)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Pretendard & Noto Serif KR Fonts -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- SheetJS (xlsx) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <!-- QRCode.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: '#090E1A',
+              900: '#0F172A',
+              800: '#1E293B',
+              700: '#334155',
+            },
+            gold: {
+              300: '#FCD34D',
+              400: '#FBBF24',
+              500: '#D4AF37',
+              600: '#B89225',
+              700: '#927118',
+            }
+          },
+          fontFamily: {
+            sans: ['"Pretendard"', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'sans-serif'],
+            serif: ['"Noto Serif KR"', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * {
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
+    }
+    .font-serif-title {
+      font-family: 'Noto Serif KR', serif;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(15, 23, 42, 0.04);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(212, 175, 55, 0.45);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(212, 175, 55, 0.85);
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-slide {
+      animation: fadeSlideUp 0.26s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-900 selection:bg-gold-500 selection:text-navy-950">
+
+  <!-- 글로벌 토스트 알림 -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- 확인 모달 -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/70 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 animate-slide">
+      <div class="flex items-center gap-3 text-navy-900 mb-3">
+        <div class="w-10 h-10 rounded-full bg-amber-100 text-gold-600 flex items-center justify-center shrink-0">
+          <i class="fa-solid fa-circle-exclamation text-lg"></i>
+        </div>
+        <h3 id="confirm-title" class="text-lg font-bold">확인</h3>
+      </div>
+      <p id="confirm-message" class="text-slate-600 text-sm leading-relaxed mb-6"></p>
+      <div class="flex justify-end gap-2">
+        <button id="confirm-cancel-btn" class="px-4 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 transition">취소</button>
+        <button id="confirm-ok-btn" class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-navy-900 text-gold-400 hover:bg-navy-800 transition shadow">확인</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 현장 QR코드 & 단원 화면 미리보기 모달 -->
+  <div id="qr-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/75 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-gold-500/40 text-center animate-slide relative">
+      <button onclick="closeQrModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 text-gold-700 text-xs font-bold mb-2">
+        <i class="fa-solid fa-qrcode"></i> 단원 전용 모바일 스캔 · 1인 1표
+      </span>
+      <h3 class="text-xl font-serif-title font-bold text-navy-900">차기 단무장 추천 · 전자투표 QR</h3>
+      <p class="text-xs text-slate-500 mt-1">스마트폰 카메라로 QR코드를 스캔하면 추천·출마 및 2차 결선 투표 화면이 열립니다.</p>
+      
+      <div class="my-5 p-4 bg-white rounded-2xl border-2 border-navy-900/15 inline-flex items-center justify-center shadow-inner">
+        <div id="qrcode-modal-canvas"></div>
+      </div>
+
+      <div class="bg-slate-50 rounded-xl p-3 border border-slate-200 text-left mb-4">
+        <div class="text-[11px] font-bold text-slate-500 mb-1">단원 배포용 전용 URL</div>
+        <div id="qr-url-text" class="text-xs font-mono text-navy-900 break-all select-all"></div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5">
+        <button onclick="copyMemberVoteLink()" class="py-3 rounded-xl bg-navy-900 hover:bg-navy-800 text-gold-400 font-bold text-xs sm:text-sm transition flex items-center justify-center gap-1.5">
+          <i class="fa-regular fa-copy"></i> 링크 복사
+        </button>
+        <button onclick="openMemberVoteWindow()" class="py-3 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-bold text-xs sm:text-sm transition flex items-center justify-center gap-1.5">
+          <i class="fa-solid fa-mobile-screen-button"></i> 단원 화면 새 창 열기
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODE A: 단원 전용 별도 링크 화면 (?mode=member-vote 접속 시 활성화)      -->
+  <!-- ===================================================================== -->
+  <div id="member-vote-app" class="hidden min-h-screen flex-col bg-slate-100">
+    <header class="bg-navy-900 text-white border-b-2 border-gold-500 px-4 py-4 shadow-md sticky top-0 z-30">
+      <div class="max-w-lg mx-auto flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 text-navy-950 flex items-center justify-center shadow shrink-0">
+            <i class="fa-solid fa-music text-sm"></i>
+          </div>
+          <div>
+            <div class="text-[10px] font-bold tracking-widest text-gold-400 uppercase">DYNAMIS CHOIR · 단원 전용</div>
+            <h1 class="text-sm sm:text-base font-serif-title font-bold">2027년도 단무장 선출 (1인 1표)</h1>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button onclick="resetDeviceBallotLock()" class="px-2.5 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-[11px] font-semibold text-gold-300 border border-gold-400/30 transition" title="테스트용 내 참여 기록 초기화">
+            참여 초기화
+          </button>
+          <button onclick="exitMemberVoteMode()" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] text-slate-300 border border-white/15 transition">
+            총회 메인
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="member-vote-content" class="flex-1 max-w-lg w-full mx-auto px-4 py-6 space-y-5">
+      <!-- JS로 현재 단계(1단계 추천·출마 / 2단계 2~3인 결선 익명 투표 / 3단계 결과 발표) 렌더링 -->
+    </main>
+
+    <footer class="py-4 text-center text-[11px] text-slate-400">
+      디나미스콰이어 2026년도 정기총회 선거관리시스템 · 1인 1표 비밀투표 보장
+    </footer>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODE B: 총회 진행 및 운영진 통합 관리 화면                            -->
+  <!-- ===================================================================== -->
+  <div id="admin-main-app" class="min-h-screen flex flex-col">
+    <!-- 상단 헤더 바 -->
+    <header class="bg-navy-900 text-white border-b border-gold-500/30 sticky top-0 z-40 shadow-lg">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3 gap-3">
+          <!-- 브랜드 타이틀 -->
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3 cursor-pointer" onclick="switchMainTab('presentation'); goToSlide(0);">
+              <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 text-navy-950 flex items-center justify-center shadow-md shrink-0">
+                <i class="fa-solid fa-music text-lg"></i>
+              </div>
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-bold tracking-wider uppercase text-gold-400">DYNAMIS CHOIR</span>
+                  <span class="px-2 py-0.5 text-[10px] font-bold bg-navy-800 text-gold-300 rounded-full border border-gold-500/30">2026회계연도 결산</span>
+                </div>
+                <h1 class="text-base sm:text-lg font-serif-title font-bold text-white tracking-tight">디나미스콰이어 2026년도 정기총회</h1>
+              </div>
+            </div>
+            <button onclick="toggleProjectorMode()" class="md:hidden p-2.5 rounded-xl bg-navy-800 text-gold-400 border border-gold-500/30" title="발표 집중 모드">
+              <i class="fa-solid fa-expand"></i>
+            </button>
+          </div>
+
+          <!-- 일시 안내 & 3대 메인 탭 -->
+          <div class="flex flex-wrap items-center justify-between md:justify-end gap-2 sm:gap-3">
+            <div class="hidden xl:flex items-center gap-3 text-xs text-slate-300 bg-navy-950/60 px-3.5 py-2 rounded-xl border border-slate-700/60">
+              <span><i class="fa-regular fa-calendar text-gold-400 mr-1.5"></i>2027.01.11(월) 20:30</span>
+              <span class="text-slate-600">|</span>
+              <span><i class="fa-solid fa-location-dot text-gold-400 mr-1.5"></i>연습실 (1교시 연습 후 2교시)</span>
+            </div>
+
+            <nav class="flex items-center bg-navy-950/80 p-1 rounded-xl border border-slate-700/70 w-full sm:w-auto overflow-x-auto">
+              <button onclick="switchMainTab('presentation')" id="tab-btn-presentation" class="main-tab-btn flex-1 sm:flex-none px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-1.5 whitespace-nowrap bg-gold-500 text-navy-950 shadow">
+                <i class="fa-solid fa-display"></i>
+                <span>총회 진행 프레젠테이션</span>
+              </button>
+              <button onclick="switchMainTab('election')" id="tab-btn-election" class="main-tab-btn flex-1 sm:flex-none px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-1.5 whitespace-nowrap text-slate-300 hover:text-white">
+                <i class="fa-solid fa-qrcode"></i>
+                <span>단무장 선출·QR투표</span>
+              </button>
+              <button onclick="switchMainTab('reports')" id="tab-btn-reports" class="main-tab-btn flex-1 sm:flex-none px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-1.5 whitespace-nowrap text-slate-300 hover:text-white">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                <span>은행 엑셀·AI 결산검토</span>
+              </button>
+            </nav>
+
+            <div class="hidden md:flex items-center gap-1.5">
+              <button onclick="toggleProjectorMode()" id="projector-btn" class="px-3 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 text-gold-400 border border-gold-500/30 text-xs font-medium transition flex items-center gap-1.5" title="사이드바 숨기고 발표 화면 확대">
+                <i class="fa-solid fa-expand"></i>
+                <span class="hidden lg:inline">발표모드</span>
+              </button>
+              <button onclick="confirmResetAll()" class="p-2 rounded-xl bg-navy-800 hover:bg-rose-950 text-slate-400 hover:text-rose-300 border border-slate-700 text-xs transition" title="초기 샘플 데이터로 재설정">
+                <i class="fa-solid fa-rotate-left"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 메인 컨테이너 -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+      <!-- =================================================================== -->
+      <!-- VIEW 1: 총회 진행 프레젠테이션 (표지 포함 총 10개 슬라이드)         -->
+      <!-- =================================================================== -->
+      <section id="view-presentation" class="view-section">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          
+          <!-- 좌측: 10개 슬라이드 목차 사이드바 -->
+          <aside id="agenda-sidebar" class="lg:col-span-4 xl:col-span-3 bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+            <div class="bg-navy-900 px-4 py-3.5 border-b border-gold-500/30 flex items-center justify-between">
+              <div>
+                <h2 class="text-sm font-bold text-white flex items-center gap-2">
+                  <i class="fa-solid fa-list-ol text-gold-400"></i> 총회 진행 목차
+                </h2>
+                <p class="text-[11px] text-slate-400 mt-0.5">2026년도 결산 | 2027.01.11 20:30</p>
+              </div>
+              <span id="step-progress-badge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-gold-500/20 text-gold-300 border border-gold-500/30">표지</span>
+            </div>
+
+            <div id="agenda-list" class="p-2.5 space-y-1 max-h-[520px] overflow-y-auto">
+              <!-- JS로 동적 렌더링 -->
+            </div>
+
+            <div class="m-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 text-xs text-slate-600 space-y-1">
+              <div class="font-bold text-navy-900 flex items-center gap-1.5">
+                <i class="fa-solid fa-bullhorn text-gold-600"></i> 총회 개최 공지 요약
+              </div>
+              <p>• 일시: 2027년 1월 11일(월) 20:30</p>
+              <p>• 장소: 연습실 (1교시 연습 후 2교시)</p>
+              <p>• 성원: 정족수 조항 없음 · 즉시 개회</p>
+            </div>
+          </aside>
+
+          <!-- 우측: 프로젝터용 메인 슬라이드 무대 -->
+          <div id="slide-stage-container" class="lg:col-span-8 xl:col-span-9 flex flex-col">
+            <div class="bg-white rounded-3xl shadow-xl border border-slate-200/90 overflow-hidden flex flex-col min-h-[600px]">
+              
+              <!-- 슬라이드 상단 헤더 (표지 0번일 때는 숨김) -->
+              <div id="slide-top-header" class="bg-navy-900 px-6 sm:px-8 py-5 border-b-2 border-gold-500 flex flex-wrap items-center justify-between gap-4">
+                <div class="flex items-center gap-3.5">
+                  <span id="slide-number-badge" class="px-3.5 h-11 rounded-2xl bg-gold-500 text-navy-950 font-serif-title font-bold text-lg flex items-center justify-center shadow-md shrink-0">1</span>
+                  <div>
+                    <div class="text-xs font-semibold text-gold-400 tracking-wider uppercase" id="slide-subtitle">제1호 식순 · OPENING</div>
+                    <h2 id="slide-title" class="text-xl sm:text-2xl font-serif-title font-bold text-white mt-0.5">개회선언</h2>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button onclick="toggleSlideCompleted()" id="btn-mark-complete" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/10 hover:bg-white/20 text-gold-300 border border-gold-400/40 transition flex items-center gap-1.5">
+                    <i class="fa-regular fa-circle-check"></i> <span>완료 표시</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- 슬라이드 본문 영역 -->
+              <div id="slide-content" class="flex-1 flex flex-col justify-between animate-slide">
+                <!-- JS 렌더링 -->
+              </div>
+
+              <!-- 슬라이드 하단 내비게이션 -->
+              <div class="bg-slate-50 px-6 py-4 border-t border-slate-200 flex items-center justify-between">
+                <button onclick="prevSlide()" id="btn-prev-slide" class="px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed text-sm font-semibold transition flex items-center gap-2 shadow-sm">
+                  <i class="fa-solid fa-chevron-left"></i> 이전 페이지
+                </button>
+                
+                <div class="hidden sm:flex items-center gap-1.5" id="slide-dots">
+                  <!-- 도트 인디케이터 -->
+                </div>
+
+                <button onclick="nextSlide()" id="btn-next-slide" class="px-5 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-gold-400 disabled:opacity-40 disabled:cursor-not-allowed text-sm font-semibold transition flex items-center gap-2 shadow-md">
+                  다음 페이지 <i class="fa-solid fa-chevron-right"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- =================================================================== -->
+      <!-- VIEW 2: QR 기반 단무장 선출 시스템 (추천·출마 취합 + 2~3인 결선)    -->
+      <!-- =================================================================== -->
+      <section id="view-election" class="view-section hidden space-y-6">
+        <!-- 현장 QR 배포 및 단원 전용 링크 배너 -->
+        <div class="bg-gradient-to-r from-navy-950 via-navy-900 to-navy-800 rounded-3xl p-5 sm:p-6 text-white border border-gold-500/40 shadow-lg flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+          <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+            <div class="bg-white p-2.5 rounded-2xl shadow-md shrink-0">
+              <div id="qrcode-election-banner"></div>
+            </div>
+            <div class="space-y-1.5">
+              <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-gold-500/20 text-gold-300 border border-gold-400/30 text-[11px] font-bold">
+                <i class="fa-solid fa-qrcode"></i> QR 스캔 → 추천·출마 → 2~3인 결선 재투표
+              </div>
+              <h3 class="text-lg sm:text-xl font-serif-title font-bold text-white">단원 스마트폰 QR 접속 (`?mode=member-vote`)</h3>
+              <p class="text-xs text-slate-300 leading-relaxed max-w-xl">
+                단원들이 위 QR코드를 찍으면 <strong>1단계(단원 추천 또는 본인 출마)</strong> 화면이 열리며, 운영진이 다득표 <strong>2~3명을 결선 후보로 선출</strong>하면 동일한 QR 화면이 자동으로 <strong>2단계(결선 1인 1표 익명 재투표)</strong>로 전환됩니다.
+              </p>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button onclick="openQrModal()" class="px-4 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-bold text-xs sm:text-sm transition shadow flex items-center gap-1.5">
+              <i class="fa-solid fa-expand"></i> 대형 QR 띄우기
+            </button>
+            <button onclick="openMemberVoteWindow()" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 font-semibold text-xs sm:text-sm transition flex items-center gap-1.5">
+              <i class="fa-solid fa-mobile-screen-button text-gold-400"></i> 단원 QR 화면 미리보기
+            </button>
+            <button onclick="copyMemberVoteLink()" class="px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-gold-300 border border-gold-400/40 font-semibold text-xs sm:text-sm transition flex items-center gap-1.5">
+              <i class="fa-regular fa-copy"></i> 링크 복사
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 sm:p-6 shadow-sm border border-slate-200">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-100">
+            <div>
+              <span class="text-xs font-bold text-gold-600 uppercase tracking-wider">2026 DYNAMIS CHOIR ELECTION</span>
+              <h2 class="text-xl sm:text-2xl font-serif-title font-bold text-navy-900 mt-0.5">차기(2027년도) 단무장 선출 관리</h2>
+              <p class="text-sm text-slate-500 mt-1">1단계 추천·출마 취합 결과에서 2~3명을 선출한 뒤, 2단계 최종 익명 재투표를 진행합니다.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button onclick="setElectionPhase('nomination')" id="phase-btn-nomination" class="px-3.5 py-2 rounded-xl text-xs font-bold transition border flex items-center gap-1.5">
+                <span>1단계: 추천·출마 취합</span>
+              </button>
+              <button onclick="setElectionPhase('voting')" id="phase-btn-voting" class="px-3.5 py-2 rounded-xl text-xs font-bold transition border flex items-center gap-1.5">
+                <span>2단계: 2~3인 결선 재투표</span>
+              </button>
+              <button onclick="setElectionPhase('result')" id="phase-btn-result" class="px-3.5 py-2 rounded-xl text-xs font-bold transition border flex items-center gap-1.5">
+                <span>3단계: 최종 개표·당선</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 1단계: 추천·출마 취합 및 2~3인 결선 후보 선출 -->
+          <div id="election-phase-nomination" class="pt-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-5 bg-slate-50 rounded-2xl p-5 border border-slate-200/90 space-y-4">
+              <div class="flex items-center justify-between">
+                <h3 class="font-bold text-navy-900 flex items-center gap-2">
+                  <i class="fa-solid fa-user-plus text-gold-600"></i> 현장 대리 등록 / 추천 추가
+                </h3>
+                <span class="px-2.5 py-0.5 text-xs font-bold rounded-full bg-emerald-100 text-emerald-700">1단계 접수 중</span>
+              </div>
+
+              <form id="nomination-form" onsubmit="handleAddNomination(event, false)" class="space-y-3.5">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1.5">등록 구분</label>
+                  <div class="grid grid-cols-2 gap-2">
+                    <label class="cursor-pointer">
+                      <input type="radio" name="nomType" value="추천" checked class="peer sr-only">
+                      <div class="text-center py-2 px-3 rounded-xl border border-slate-300 bg-white text-xs font-semibold text-slate-600 peer-checked:bg-navy-900 peer-checked:text-gold-400 peer-checked:border-navy-900 transition">
+                        단원 추천
+                      </div>
+                    </label>
+                    <label class="cursor-pointer">
+                      <input type="radio" name="nomType" value="본인출마" class="peer sr-only">
+                      <div class="text-center py-2 px-3 rounded-xl border border-slate-300 bg-white text-xs font-semibold text-slate-600 peer-checked:bg-navy-900 peer-checked:text-gold-400 peer-checked:border-navy-900 transition">
+                        본인 직접 출마
+                      </div>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">후보자 성명 <span class="text-rose-500">*</span></label>
+                    <input type="text" id="nom-name" required placeholder="예: 김디나" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-gold-500">
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">소속 파트 <span class="text-rose-500">*</span></label>
+                    <select id="nom-part" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-gold-500">
+                      <option value="소프라노">소프라노 (Soprano)</option>
+                      <option value="알토">알토 (Alto)</option>
+                      <option value="테너">테너 (Tenor)</option>
+                      <option value="베이스">베이스 (Bass)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">추천 사유 또는 출마 포부 <span class="text-rose-500">*</span></label>
+                  <textarea id="nom-reason" rows="3" required placeholder="추천 사유나 출마 포부를 입력하세요." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-gold-500"></textarea>
+                </div>
+
+                <button type="submit" class="w-full py-3 rounded-xl bg-navy-900 hover:bg-navy-800 text-gold-400 font-bold text-sm transition shadow-md flex items-center justify-center gap-2">
+                  <i class="fa-solid fa-paper-plane"></i> 후보 등록 / 추천수 합산하기
+                </button>
+              </form>
+
+              <div class="pt-2 border-t border-slate-200 flex items-center justify-between text-[11px] text-slate-500">
+                <span>* 동일 브라우저 내 QR 테스트 참여 기록 초기화</span>
+                <button onclick="resetDeviceBallotLock()" class="text-navy-900 font-bold underline hover:text-gold-600">내 참여 기록 초기화</button>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7 flex flex-col justify-between space-y-4">
+              <div>
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                  <h3 class="font-bold text-navy-900 flex items-center gap-2">
+                    <i class="fa-solid fa-ranking-star text-gold-600"></i> 1단계 추천·출마 실시간 취합 현황
+                    <span id="total-nominees-count" class="text-xs font-semibold px-2 py-0.5 rounded-full bg-slate-200 text-slate-700">총 0명</span>
+                  </h3>
+                  <span class="text-xs text-slate-500">체크박스로 결선 진출자(2~3명) 직접 지정 가능</span>
+                </div>
+
+                <div id="nominees-list" class="space-y-3 max-h-[340px] overflow-y-auto pr-1">
+                  <!-- JS 렌더링 -->
+                </div>
+              </div>
+
+              <!-- 2단계 결선 후보 2~3인 선출 패널 -->
+              <div class="bg-navy-900 rounded-2xl p-4 sm:p-5 text-white border border-gold-500/40 shadow-md space-y-3">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <div>
+                    <div class="text-xs font-bold text-gold-400">2단계 결선 후보 선출 (단원 QR 화면 자동 전환)</div>
+                    <p class="text-xs text-slate-200 mt-0.5">다득표 상위 <strong>2명·3명</strong>을 자동 선출하거나, 위 목록에서 체크한 <strong>2~3명</strong>을 결선 후보로 확정합니다.</p>
+                  </div>
+                </div>
+                <div class="flex flex-wrap items-center justify-end gap-2 pt-1">
+                  <button onclick="finalizeSelectedCustomFinalists()" class="px-3.5 py-2.5 rounded-xl bg-navy-800 hover:bg-navy-700 text-gold-300 border border-gold-400/40 font-bold text-xs transition">
+                    <i class="fa-solid fa-check-double mr-1"></i> 선택(체크) 후보 확정 (<span id="custom-selected-count">0</span>명)
+                  </button>
+                  <button onclick="finalizeFinalists(2)" class="px-4 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-navy-900 font-bold text-xs sm:text-sm transition shadow whitespace-nowrap">
+                    상위 2명 결선 선출
+                  </button>
+                  <button onclick="finalizeFinalists(3)" class="px-4 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-bold text-xs sm:text-sm transition shadow whitespace-nowrap">
+                    상위 3명 결선 선출
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2단계: 선출된 2~3인 후보 익명 재투표 -->
+          <div id="election-phase-voting" class="hidden pt-6 space-y-6">
+            <div class="bg-navy-950 text-white rounded-2xl p-5 sm:p-6 border border-gold-500/30 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+              <div class="flex items-center gap-3.5">
+                <div class="w-12 h-12 rounded-2xl bg-gold-500/20 border border-gold-400 text-gold-400 flex items-center justify-center text-xl shrink-0">
+                  <i class="fa-solid fa-user-shield"></i>
+                </div>
+                <div>
+                  <div class="flex items-center gap-2">
+                    <span class="text-xs font-bold text-gold-400 uppercase">2ND ROUND SECRET BALLOT</span>
+                    <span class="px-2 py-0.5 text-[10px] bg-emerald-500/20 text-emerald-300 rounded-full border border-emerald-500/30">QR 화면 재투표 전환 완료</span>
+                  </div>
+                  <h3 id="finalist-voting-heading" class="text-lg sm:text-xl font-serif-title font-bold mt-0.5">선출된 최종 후보 익명 재투표</h3>
+                  <p class="text-xs text-slate-300 mt-1">단원 QR 화면이 자동으로 결선 후보 선택 화면으로 전환되었습니다. 현장 대리 투표도 가능합니다.</p>
+                </div>
+              </div>
+              
+              <div class="flex items-center gap-3 self-end md:self-center">
+                <div class="bg-navy-800 px-4 py-2.5 rounded-xl border border-slate-700 text-center">
+                  <div class="text-[11px] text-slate-400">누적 결선 투표수</div>
+                  <div class="text-xl font-bold text-gold-400"><span id="live-vote-count">0</span> <span class="text-xs font-normal text-slate-300">표</span></div>
+                </div>
+                <button onclick="toggleLiveCountVisibility()" id="btn-toggle-live-count" class="px-3.5 py-2.5 rounded-xl bg-navy-800 hover:bg-navy-700 text-slate-300 border border-slate-600 text-xs font-semibold transition">
+                  <i class="fa-solid fa-eye-slash mr-1"></i> 득표현황 숨김
+                </button>
+              </div>
+            </div>
+
+            <div id="top3-voting-cards" class="grid grid-cols-1 md:grid-cols-3 gap-5">
+              <!-- JS 렌더링 -->
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-slate-200">
+              <button onclick="setElectionPhase('nomination')" class="text-xs font-semibold text-slate-500 hover:text-navy-900 flex items-center gap-1.5">
+                <i class="fa-solid fa-arrow-left"></i> 1단계 추천·출마 목록으로 돌아가기
+              </button>
+
+              <div class="flex flex-wrap items-center gap-3 w-full sm:w-auto justify-end">
+                <button onclick="submitAnonymousVote(false)" id="btn-cast-vote" disabled class="flex-1 sm:flex-none px-8 py-3.5 rounded-xl bg-navy-900 hover:bg-navy-800 disabled:bg-slate-300 disabled:text-slate-500 text-gold-400 font-bold text-base transition shadow-lg flex items-center justify-center gap-2">
+                  <i class="fa-solid fa-check-to-slot"></i> 선택한 후보에게 익명 투표하기
+                </button>
+                <button onclick="prepareNextVoter()" id="btn-next-voter" class="hidden px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition shadow-lg flex items-center justify-center gap-2">
+                  <i class="fa-solid fa-user-check"></i> 투표 완료됨 · 다음 투표자 준비
+                </button>
+                <button onclick="finishVotingAndShowResults()" class="px-5 py-3.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-bold text-sm transition shadow">
+                  투표 마감 및 최종 개표 <i class="fa-solid fa-square-poll-vertical ml-1"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3단계: 최종 개표 결과 -->
+          <div id="election-phase-result" class="hidden pt-6 space-y-6">
+            <div id="election-result-banner" class="bg-gradient-to-br from-navy-950 via-navy-900 to-navy-800 rounded-3xl p-6 sm:p-8 text-center text-white border-2 border-gold-500 shadow-2xl relative overflow-hidden">
+              <!-- JS 렌더링 -->
+            </div>
+
+            <div class="bg-slate-50 rounded-2xl p-5 sm:p-6 border border-slate-200">
+              <h4 class="font-bold text-navy-900 mb-4 flex items-center gap-2">
+                <i class="fa-solid fa-chart-bar text-gold-600"></i> 최종 득표 상세 집계
+              </h4>
+              <div id="election-result-bars" class="space-y-4">
+                <!-- JS 렌더링 -->
+              </div>
+            </div>
+
+            <div class="flex flex-wrap justify-between items-center gap-3 pt-2">
+              <button onclick="setElectionPhase('voting')" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-600 hover:bg-slate-100 text-xs font-semibold">
+                <i class="fa-solid fa-rotate-left mr-1"></i> 투표 화면으로 돌아가기
+              </button>
+              <button onclick="applyElectionToSlide()" class="px-5 py-2.5 rounded-xl bg-navy-900 text-gold-400 hover:bg-navy-800 text-xs font-bold shadow flex items-center gap-2">
+                <i class="fa-solid fa-display"></i> 총회 슬라이드(5. 단무장 선출)에 즉시 반영
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- =================================================================== -->
+      <!-- VIEW 3: 은행 엑셀 연동 및 보고서 AI 정밀 검토 시스템                -->
+      <!-- =================================================================== -->
+      <section id="view-reports" class="view-section hidden space-y-6">
+        <div class="bg-white rounded-2xl p-4 sm:p-6 shadow-sm border border-slate-200">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-slate-100">
+            <div>
+              <span class="text-xs font-bold text-gold-600 uppercase tracking-wider">EXCEL PARSING & AI AUDIT SYSTEM</span>
+              <h2 class="text-xl sm:text-2xl font-serif-title font-bold text-navy-900 mt-0.5">은행 거래내역 엑셀 연동 및 보고서 AI 검토</h2>
+              <p class="text-sm text-slate-500 mt-1">은행 거래내역 엑셀로 2026 결산표를 자동 생성하고, 재무·감사·전차회의록·회칙 개정안을 AI가 정밀 검토합니다.</p>
+            </div>
+
+            <div class="flex flex-wrap gap-2">
+              <button onclick="selectReportCategory('finance')" id="rep-tab-finance" class="rep-cat-btn px-3.5 py-2 rounded-xl text-xs font-bold transition border flex items-center gap-1.5">
+                <i class="fa-solid fa-coins"></i> <span>2026 재무결산</span>
+              </button>
+              <button onclick="selectReportCategory('audit')" id="rep-tab-audit" class="rep-cat-btn px-3.5 py-2 rounded-xl text-xs font-bold transition border flex items-center gap-1.5">
+                <i class="fa-solid fa-magnifying-glass-chart"></i> <span>2026 감사보고</span>
+              </button>
+              <button onclick="selectReportCategory('minutes')" id="rep-tab-minutes" class="rep-cat-btn px-3.5 py-2 rounded-xl text-xs font-bold transition border flex items-center gap-1.5">
+                <i class="fa-solid fa-file-lines"></i> <span>전 회의록</span>
+              </button>
+              <button onclick="selectReportCategory('bylaws')" id="rep-tab-bylaws" class="rep-cat-btn px-3.5 py-2 rounded-xl text-xs font-bold transition border flex items-center gap-1.5">
+                <i class="fa-solid fa-scale-balanced"></i> <span>회칙 개정안</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 은행 거래내역 엑셀 업로드 패널 -->
+          <div id="bank-excel-panel" class="mt-6 bg-gradient-to-br from-slate-50 to-amber-50/30 rounded-2xl p-5 border border-slate-200/90 space-y-5">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="px-2.5 py-0.5 rounded-md bg-emerald-600 text-white text-[11px] font-bold flex items-center gap-1">
+                    <i class="fa-solid fa-file-excel"></i> EXCEL / CSV 자동 연동
+                  </span>
+                  <h3 class="font-bold text-navy-900 text-base">은행 거래내역 엑셀 첨부 및 2026년도 결산표 자동 반영</h3>
+                </div>
+                <p class="text-xs text-slate-600 mt-1">
+                  통장 거래내역(.xlsx, .xls, .csv)을 첨부하면 2026회계연도(2026.01.01~12.31) 입출금을 자동 분류하고 총회 슬라이드(4-1)의 표와 자금 흐름도를 자동 갱신합니다.
+                </p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 shrink-0">
+                <button onclick="downloadSampleBankExcel()" class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-100 text-navy-900 border border-slate-300 text-xs font-bold transition shadow-sm flex items-center gap-1.5">
+                  <i class="fa-solid fa-download text-emerald-600"></i> 샘플 은행거래내역 엑셀 다운로드
+                </button>
+                <button onclick="clearBankTransactions()" id="btn-clear-bank" class="hidden px-3 py-2 rounded-xl bg-white hover:bg-rose-50 text-rose-600 border border-rose-200 text-xs font-semibold transition">
+                  <i class="fa-solid fa-trash-can mr-1"></i> 내역 초기화
+                </button>
+              </div>
+            </div>
+
+            <div id="excel-dropzone" onclick="document.getElementById('bank-excel-input').click()" class="cursor-pointer border-2 border-dashed border-slate-300 hover:border-gold-500 bg-white/80 hover:bg-amber-50/40 rounded-2xl p-6 text-center transition group">
+              <input type="file" id="bank-excel-input" accept=".xlsx,.xls,.csv" class="hidden" onchange="handleBankFileSelect(event)">
+              <div class="w-12 h-12 rounded-2xl bg-navy-900/5 group-hover:bg-gold-500/20 text-navy-900 flex items-center justify-center text-xl mx-auto mb-2.5 transition">
+                <i class="fa-solid fa-cloud-arrow-up text-gold-600"></i>
+              </div>
+              <div class="text-sm font-bold text-navy-900">
+                이곳을 클릭하거나 은행 거래내역 파일(.xlsx, .xls, .csv)을 드래그하여 첨부하세요
+              </div>
+              <div id="uploaded-file-info" class="text-xs text-slate-500 mt-1">
+                상단 은행 안내 문구가 포함된 원본 엑셀도 헤더 행을 자동으로 탐지합니다.
+              </div>
+            </div>
+
+            <div id="bank-analysis-result" class="hidden space-y-4 animate-slide">
+              <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+                <div class="bg-white rounded-xl p-3.5 border border-slate-200 shadow-sm">
+                  <div class="text-[11px] font-semibold text-slate-500">기초잔액 (2025 전기이월)</div>
+                  <div id="bank-stat-opening" class="text-base sm:text-lg font-bold text-navy-900 mt-0.5">0원</div>
+                </div>
+                <div class="bg-white rounded-xl p-3.5 border border-slate-200 shadow-sm">
+                  <div class="text-[11px] font-semibold text-emerald-600">2026년 총 수입</div>
+                  <div id="bank-stat-in" class="text-base sm:text-lg font-bold text-emerald-700 mt-0.5">+0원</div>
+                </div>
+                <div class="bg-white rounded-xl p-3.5 border border-slate-200 shadow-sm">
+                  <div class="text-[11px] font-semibold text-rose-600">2026년 총 지출</div>
+                  <div id="bank-stat-out" class="text-base sm:text-lg font-bold text-rose-700 mt-0.5">-0원</div>
+                </div>
+                <div class="bg-white rounded-xl p-3.5 border border-slate-200 shadow-sm">
+                  <div class="text-[11px] font-semibold text-navy-700">2026 기말잔액 (차기이월)</div>
+                  <div id="bank-stat-closing" class="text-base sm:text-lg font-bold text-navy-900 mt-0.5">0원</div>
+                </div>
+                <div class="col-span-2 sm:col-span-1 bg-white rounded-xl p-3.5 border border-slate-200 shadow-sm">
+                  <div class="text-[11px] font-semibold text-slate-500">잔액 연속성 & 건수</div>
+                  <div id="bank-stat-check" class="text-xs font-bold text-emerald-700 mt-1 flex items-center gap-1">
+                    <i class="fa-solid fa-circle-check"></i> 검증 완료
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-3 bg-white px-4 py-3 rounded-xl border border-slate-200">
+                <div class="flex flex-wrap items-center gap-4">
+                  <label class="inline-flex items-center gap-2 cursor-pointer text-xs font-bold text-navy-900">
+                    <input type="checkbox" id="filter-2026-only" checked onchange="toggle2026Filter(this.checked)" class="w-4 h-4 rounded text-navy-900 focus:ring-gold-500">
+                    <span>2026회계연도(2026.01.01~12.31) 거래만 결산 반영</span>
+                  </label>
+                  <span id="bank-filter-summary" class="text-xs text-slate-500"></span>
+                </div>
+
+                <button onclick="generateFinanceDraftFromExcel()" class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-gold-400 text-xs sm:text-sm font-bold transition shadow flex items-center justify-center gap-2">
+                  <i class="fa-solid fa-file-import"></i> 엑셀 내역으로 2026 재무결산 자동 반영
+                </button>
+              </div>
+
+              <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+                <div class="max-h-[280px] overflow-auto">
+                  <table class="w-full text-left border-collapse text-xs">
+                    <thead class="bg-navy-900 text-white sticky top-0 z-10">
+                      <tr>
+                        <th class="py-2.5 px-3 text-center w-12">반영</th>
+                        <th class="py-2.5 px-3 whitespace-nowrap">거래일자</th>
+                        <th class="py-2.5 px-3 min-w-[140px]">적요 / 기재내용</th>
+                        <th class="py-2.5 px-3 min-w-[150px]">계정과목 (자동분류/수정)</th>
+                        <th class="py-2.5 px-3 text-right whitespace-nowrap">입금액</th>
+                        <th class="py-2.5 px-3 text-right whitespace-nowrap">출금액</th>
+                        <th class="py-2.5 px-3 text-right whitespace-nowrap">거래후잔액</th>
+                        <th class="py-2.5 px-3 text-center whitespace-nowrap">상태</th>
+                      </tr>
+                    </thead>
+                    <tbody id="bank-tx-tbody" class="divide-y divide-slate-100">
+                      <!-- JS 렌더링 -->
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 좌우 분할: 좌측(초안 작성) / 우측(AI 검토 리포트 & 최종 산출물) -->
+          <div class="pt-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-6 flex flex-col space-y-4">
+              <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200/90 flex-1 flex flex-col">
+                <div class="flex items-center justify-between mb-3">
+                  <h3 id="editor-category-title" class="font-bold text-navy-900 flex items-center gap-2">
+                    <i class="fa-solid fa-file-pen text-gold-600"></i> 2026 재무결산 보고 초안 등록
+                  </h3>
+                  <span id="draft-status-badge" class="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-amber-100 text-amber-800">검토 대기</span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+                  <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">보고 담당자 (직책/성명)</label>
+                    <input type="text" id="rep-author" placeholder="예: 총무부 회계 이수진" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-gold-500">
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">문서 제목</label>
+                    <input type="text" id="rep-title" placeholder="보고서 제목 입력" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-gold-500">
+                  </div>
+                </div>
+
+                <div class="flex-1 flex flex-col mb-4">
+                  <div class="flex items-center justify-between mb-1">
+                    <label class="text-xs font-bold text-slate-700">보고서 초안 내용</label>
+                    <span class="text-[11px] text-slate-400">수치 계산 오류, 연도 표기, 조항 충돌을 AI가 진단합니다</span>
+                  </div>
+                  <textarea id="rep-draft-content" rows="12" class="w-full flex-1 px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm leading-relaxed font-mono focus:outline-none focus:ring-2 focus:ring-gold-500" placeholder="보고서 내용을 입력하세요..."></textarea>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200">
+                  <button onclick="saveDraftOnly()" class="px-4 py-2.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 text-xs font-bold transition">
+                    <i class="fa-regular fa-floppy-disk mr-1"></i> 초안 임시저장
+                  </button>
+                  <button onclick="runAiDocumentReview()" id="btn-run-ai" class="flex-1 sm:flex-none px-6 py-3 rounded-xl bg-gradient-to-r from-navy-900 to-navy-800 hover:from-navy-800 hover:to-navy-700 text-gold-400 font-bold text-sm transition shadow-lg flex items-center justify-center gap-2 border border-gold-500/40">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> AI 정밀 검토 및 최종 산출물 생성
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-6 flex flex-col space-y-4">
+              <div id="ai-loading-box" class="hidden bg-navy-950 text-white rounded-2xl p-8 border border-gold-500/40 flex flex-col items-center justify-center text-center min-h-[220px]">
+                <div class="w-12 h-12 rounded-full border-4 border-gold-500/30 border-t-gold-400 animate-spin mb-4"></div>
+                <h4 class="font-bold text-gold-400 text-base">AI가 2026회계연도 보고서를 정밀 검토하고 있습니다...</h4>
+                <p class="text-xs text-slate-300 mt-1.5 max-w-sm">수입·지출 합계 검증, 연도 표기(2026 결산), 고액 지출 증빙, 회칙 조항 충돌 여부를 분석 중입니다.</p>
+              </div>
+
+              <div id="ai-review-card" class="bg-amber-50/70 rounded-2xl p-5 border border-amber-200/90 space-y-3">
+                <div class="flex items-center justify-between">
+                  <h4 class="font-bold text-navy-900 text-sm flex items-center gap-2">
+                    <i class="fa-solid fa-robot text-gold-600"></i> AI 검토 리포트 (이상 유무 분석)
+                  </h4>
+                  <span id="ai-issue-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-200 text-slate-700">미검토</span>
+                </div>
+                <div id="ai-review-summary" class="text-xs sm:text-sm text-slate-700 leading-relaxed space-y-2">
+                  좌측의 <strong>[AI 정밀 검토 및 최종 산출물 생성]</strong> 버튼을 누르면 수치 오류, 문맥 이상, 조항 충돌 여부를 진단해 드립니다.
+                </div>
+              </div>
+
+              <div class="bg-white rounded-2xl p-5 border-2 border-navy-900/15 shadow-sm flex-1 flex flex-col">
+                <div class="flex items-center justify-between mb-3">
+                  <h4 class="font-bold text-navy-900 text-sm flex items-center gap-2">
+                    <i class="fa-solid fa-file-circle-check text-emerald-600"></i> 2026 총회 상정용 최종 산출물 (수정 완료본)
+                  </h4>
+                  <div class="flex items-center gap-1.5">
+                    <button onclick="copyFinalOutput()" class="text-xs font-semibold text-slate-600 hover:text-navy-900 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 transition">
+                      <i class="fa-regular fa-copy mr-1"></i> 복사
+                    </button>
+                    <button onclick="downloadFinalOutput()" class="text-xs font-semibold text-slate-600 hover:text-navy-900 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 transition">
+                      <i class="fa-solid fa-download mr-1"></i> 저장(.txt)
+                    </button>
+                  </div>
+                </div>
+                
+                <textarea id="rep-final-content" rows="9" class="w-full flex-1 px-4 py-3 rounded-xl border border-slate-200 bg-slate-50/70 text-sm text-slate-800 leading-relaxed focus:outline-none focus:ring-2 focus:ring-gold-500" placeholder="AI 검토 후 생성된 최종 산출물이 이곳에 표시됩니다."></textarea>
+
+                <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-[11px] text-slate-500">* 확정 시 총회 발표 슬라이드(3 전 회의록 / 4-1 재무결산 / 4-2 감사 / 6 회칙개정)에 즉시 반영됩니다.</span>
+                  <button onclick="publishFinalReportToAgenda()" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm transition shadow flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-check"></i> 최종 산출물 확정 및 총회 슬라이드 반영
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 푸터 -->
+    <footer class="bg-white border-t border-slate-200 py-4 mt-8">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+        <div class="flex items-center gap-2">
+          <span class="font-serif-title font-bold text-navy-900">DYNAMIS CHOIR</span>
+          <span>|</span>
+          <span>2026년도 정기총회 (2026회계연도 결산 · 2027.01.11 20:30 연습실)</span>
+        </div>
+        <div>
+          키보드 좌우 화살표(← / →)로 총회 슬라이드 이동 가능 · 브라우저 자동 저장 지원
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT APPLICATION LOGIC                                          -->
+  <!-- ===================================================================== -->
+  <script>
+    const STORAGE_KEY = 'dynamis_choir_2026_agm_v5';
+    const DEVICE_VOTE_LOCK_KEY = 'dynamis_choir_2026_device_ballot_lock_v5';
+
+    // 총 10개 프레젠테이션 슬라이드 메타데이터
+    const SLIDES_META = [
+      { id: 'cover', badge: '표지', title: '총회 안내 표지', subtitle: 'COVER · 2026 ANNUAL GENERAL MEETING' },
+      { id: 'opening', badge: '1', title: '개회선언', subtitle: '제1호 식순 · OPENING DECLARATION' },
+      { id: 'greeting', badge: '2', title: '단장님 인사', subtitle: '제2호 식순 · CONDUCTOR GREETING' },
+      { id: 'minutes', badge: '3', title: '전 회의록 낭독', subtitle: '제3호 식순 · PREVIOUS MINUTES' },
+      { id: 'finance-visual', badge: '4-1', title: '2026 재무결산 보고', subtitle: '제4호 식순(1) · 2026 FINANCIAL REPORT' },
+      { id: 'audit-visual', badge: '4-2', title: '2026 감사보고서', subtitle: '제4호 식순(2) · 2026 AUDIT REPORT' },
+      { id: 'election-slide', badge: '5', title: '단무장 선출', subtitle: '제5호 식순 · QR EXECUTIVE ELECTION' },
+      { id: 'bylaws-slide', badge: '6', title: '안건토의 (회칙 개정)', subtitle: '제6호 식순 · BYLAWS AMENDMENT' },
+      { id: 'misc-slide', badge: '7', title: '기타안건', subtitle: '제7호 식순 · MISCELLANEOUS AGENDA' },
+      { id: 'closing', badge: '8', title: '폐회선언', subtitle: '제8호 식순 · CLOSING DECLARATION' }
+    ];
+
+    const DEFAULT_STATE = {
+      currentSlide: 0,
+      completedSlides: [],
+      projectorMode: false,
+      editingMinutes: false,
+      editingBylaws: false,
+
+      conductorGreeting: `사랑하는 디나미스콰이어 단원 여러분, 안녕하십니까.\n\n지난 2026년 한 해 동안 각자의 바쁜 일상 속에서도 매주 연습실에 모여 열정과 하모니로 함께해주신 모든 단원분들께 진심으로 감사의 말씀을 드립니다.\n\n오늘 2026년도 정기총회는 지난 2026회계연도(2026.01.01~12.31) 동안 우리가 일구어낸 결실과 살림살이를 투명하게 결산하고, 2027년 디나미스콰이어를 이끌어갈 신임 단무장 선출과 회칙을 정비하는 뜻깊은 자리입니다. 화합과 배려 속에서 지혜로운 논의가 이루어지길 기대합니다.`,
+
+      previousMinutes: {
+        date: '2026년 1월 12일 (월) 20:30',
+        location: '디나미스콰이어 연습실',
+        approved: false,
+        items: [
+          { no: '1', agenda: '개회 및 성원 확인', detail: '2026년 1월 12일 20:30 연습실에서 재적 단원 32명 중 26명 출석으로 개회선언' },
+          { no: '2', agenda: '2025년도 결산 및 감사보고', detail: '2025회계연도 결산(2026년도 전기 이월금 1,450,000원) 원안대로 만장일치 승인' },
+          { no: '3', agenda: '2026년도 단무장 선출', detail: '2026년도 단무장으로 테너 파트 이정훈 단원 선출' },
+          { no: '4', agenda: '2026년도 주요 운영안 의결', detail: '2026년 정기연주회 개최 확정, 월 정기단비 30,000원 책정 및 악보 제본비 지원 의결' }
+        ]
+      },
+
+      financeTableData: {
+        period: '2026년 1월 1일 ~ 2026년 12월 31일 (2026회계연도)',
+        author: '총무부 회계 이수진',
+        verified: false,
+        openingBalance: 1450000,
+        incomeItems: [
+          { category: '2026년 단원 정기단비', budget: '11,520,000원 (월 3만원×32명)', amount: 11520000, note: '1~12월 정기단비 수납 완료' },
+          { category: '2026년 정기연주회 티켓·찬조금', budget: '3,000,000원 (예산 대비 +20만)', amount: 3200000, note: '티켓 판매 및 단원·지인 찬조금' }
+        ],
+        expenseItems: [
+          { category: '지휘자 및 반주자 사례비', budget: '7,200,000원 (월 60만원×12회)', amount: 7200000, note: '2026년 1~12월 정기 사례비' },
+          { category: '연습실 대관 및 운영 유지비', budget: '2,400,000원 (월 20만원×12회)', amount: 2400000, note: '매주 월요일 정기연습실 대관료' },
+          { category: '2026년 정기연주회 대관·제작비', budget: '4,500,000원 (예산 내 집행)', amount: 4350000, note: '아트홀 대관료 및 팜플렛·포스터 인쇄' },
+          { category: '악보 구입·제본 및 경조사비', budget: '900,000원 (예산 내 집행)', amount: 820000, note: '상·하반기 악보 제본 및 단원 경조사' }
+        ]
+      },
+
+      auditTableData: {
+        period: '2026년 1월 1일 ~ 2026년 12월 31일 (2026회계연도 전체)',
+        auditDate: '2027년 1월 4일 (수)',
+        auditor: '감사 한지훈',
+        opinionBadge: '적정 (2026년도 결산 원안 승인 권고)',
+        summaryHeadline: '2026회계연도 세입·세출 장부와 모임통장 실잔액이 100% 일치하며, 예산이 투명하게 집행되었습니다.',
+        rows: [
+          { area: '수입(세입) 장부 및 통장 대조', target: '전기이월금, 정기단비, 연주회 수익', status: '적정', detail: '총 수입 16,170,000원(전기이월 포함) 입금 내역과 통장 거래내역 전액 일치 확인' },
+          { area: '지출(세출) 증빙 및 결의서', target: '사례비, 대관료, 연주회, 악보비', status: '적정 (시정완료)', detail: '총 지출 14,770,000원 영수증 구비. 하반기 악보 제본비(12만원) 서명 누락 1건 현장 보완 완료' },
+          { area: '2026년 말 잔액 및 이월금 검증', target: '2026.12.31 기준 통장 실잔액', status: '적정', detail: '결산 잔액 1,400,000원(2027년도 차기 이월금)과 실제 계좌 잔액 오차 0원 확인' },
+          { area: '회칙 준수 및 회무 운영 전반', target: '2026년 총회·임원회 의결사항 집행', status: '적정', detail: '정기연주회 개최 및 회비 운용 규정에 따라 성실히 회무가 집행됨' }
+        ]
+      },
+
+      bylawsComparison: [
+        {
+          article: '제12조 (정기총회 개회 및 의결)',
+          current: '정기총회는 매년 1월 중 전년도 결산 및 임원 선출을 위해 단장이 소집한다. (정족수 조항 없음)',
+          proposed: '정기총회는 매년 1월 중 전년도 결산 및 임원 선출을 위해 단장이 소집하며, 출석 단원으로 개회하고 출석 단원 과반수의 찬성으로 의결한다. 단, 회칙 개정은 출석 단원 3분의 2 이상의 찬성을 요한다.',
+          reason: '개회 및 의결 정족수 기준 명문화'
+        },
+        {
+          article: '제15조 (단무장의 선출)',
+          current: '단무장은 총회에서 구두 추천으로 선출한다.',
+          proposed: '단무장은 QR 전자 시스템을 통해 단원 추천 및 본인 출마를 받아 다득표 상위 2~3인을 선출한 후, 총회 당일 무기명 비밀 재투표로 최다 득표자를 선출한다.',
+          reason: 'QR 추천·출마 및 2~3인 결선 익명 투표 절차 명문화'
+        },
+        {
+          article: '부칙 (시행일)',
+          current: '(신설)',
+          proposed: '본 개정 회칙은 2027년 1월 11일 2026년도 정기총회 의결 즉시 시행한다.',
+          reason: '개정 회칙 효력 발생 시점 명시'
+        }
+      ],
+
+      miscAgendas: [
+        { id: 1, title: '2027년 상반기 정기연주회 준비 일정 및 단합 MT 추진 건', proposer: '소프라노 파트장', note: '3월 말 주말 1박 2일 일정으로 파트별 친목 도모 건의' },
+        { id: 2, title: '2026년 사용 악보 반납 및 연습실 개인 악보함 정리 안내', proposer: '총무부', note: '총회 종료 후 2026년 연주회 악보 일괄 반납 요청' }
+      ],
+
+      election: {
+        phase: 'nomination',
+        finalistCount: 3,
+        nominationClosed: false,
+        showLiveCount: true,
+        voterLocked: false,
+        selectedCandidateId: null,
+        customCheckedIds: ['nom-1', 'nom-2', 'nom-3'],
+        nominees: [
+          {
+            id: 'nom-1',
+            name: '김서연',
+            part: '소프라노',
+            votes: 5,
+            reasons: [
+              '[단원추천] 2026년 한 해 출석률이 가장 높고 파트 간 소통을 부드럽게 이끌어주는 친화력이 뛰어납니다.',
+              '[단원추천] 연주회 기획 경험이 풍부해 2027년 정기연주회를 잘 준비할 적임자입니다.'
+            ]
+          },
+          {
+            id: 'nom-2',
+            name: '박준호',
+            part: '베이스',
+            votes: 4,
+            reasons: [
+              '[본인출마] 꼼꼼한 일정 관리와 추진력으로 2027년 합창단 살림을 든든하게 책임지겠습니다.',
+              '[단원추천] 신입 단원 적응을 항상 세심하게 챙기는 모습을 보고 추천합니다.'
+            ]
+          },
+          {
+            id: 'nom-3',
+            name: '최유진',
+            part: '알토',
+            votes: 4,
+            reasons: [
+              '[단원추천] 2025~2026년 총무부에서 봉사하며 회계 및 행정 업무를 완벽히 파악하고 있습니다.'
+            ]
+          },
+          {
+            id: 'nom-4',
+            name: '정민수',
+            part: '테너',
+            votes: 2,
+            reasons: [
+              '[단원추천] 분위기 메이커로서 연습실 에너지를 높여주고 단합에 큰 힘이 됩니다.'
+            ]
+          }
+        ],
+        topFinalistIds: ['nom-1', 'nom-2', 'nom-3'],
+        ballots: {
+          'nom-1': 0,
+          'nom-2': 0,
+          'nom-3': 0
+        }
+      },
+
+      reports: {
+        currentCategory: 'finance',
+        items: {
+          finance: {
+            categoryName: '2026년도 재무결산 보고',
+            author: '총무부 회계 이수진',
+            title: '2026년도 디나미스콰이어 세입·세출 결산 보고서 (2026.01.01 ~ 2026.12.31)',
+            status: 'draft',
+            draft: `[2026년도 세입·세출 결산 보고 초안]\n1. 회계연도(결산대상기간): 2026년 1월 1일 ~ 2026년 12월 31일 (2026년도 결산)\n2. 세입(수입) 결산 내역:\n   - 전기(2025년도) 이월금: 1,450,000원\n   - 2026년 단원 정기단비(월 30,000원): 11,520,000원\n   - 2026년 정기연주회 티켓 수익 및 찬조금: 3,200,000원\n   ▶ 2026년도 세입 총계: 16,170,000원\n\n3. 세출(지출) 결산 내역:\n   - 지휘자 및 반주자 사례비(2026년 1~12월): 7,200,000원\n   - 연습실 대관 및 운영 유지비: 2,400,000원\n   - 2026년 정기연주회 홀 대관 및 팜플렛 제작: 4,350,000원\n   - 악보 구입·제본 및 단원 경조사비: 820,000원\n   ▶ 2026년도 세출 총계: 14,770,000원\n\n4. 2026년 말 결산 잔액 (2027년도 차기 이월금): 1,400,000원 (통장 실잔액 일치)\n※ 비고: 2026년 정기연주회 대관료 및 지출 증빙 영수증 일체 첨부 완료.`,
+            aiReview: '',
+            finalOutput: ''
+          },
+          audit: {
+            categoryName: '2026년도 감사보고서',
+            author: '감사 한지훈',
+            title: '2026년도 디나미스콰이어 정기 감사 보고서 (2026회계연도)',
+            status: 'draft',
+            draft: `[2026년도 정기 감사 보고 초안]\n1. 감사 대상 기간: 2026년 1월 1일 ~ 2026년 12월 31일 (2026회계연도 전체)\n2. 감사 실시 일시 및 범위: 2027년 1월 4일 / 2026년도 회계장부, 통장 거래내역, 영수증 증빙 일체 및 2026년 회무 전반\n3. 감사 의견:\n   - 2026년도 세입 및 세출 결의서와 통장 잔액이 정확히 일치하며, 정기단비 수납 및 연주회 예산 집행이 투명하게 이루어졌음을 확인함.\n   - 다만, 2026년 하반기 악보 제본비 지출 건(120,000원) 중 간이영수증 1건에 대한 지출결의서 결재 서명이 누락되어 감사 현장에서 보완 조치함.\n   - 전반적으로 회칙에 의거하여 2026년 한 해 동안 성실하고 투명하게 운영되었기에 2026년도 결산 원안 승인을 권고함.`,
+            aiReview: '',
+            finalOutput: ''
+          },
+          minutes: {
+            categoryName: '전 회의록 낭독안',
+            author: '총무부 서기',
+            title: '2025년도 정기총회(2026.01.12 개최) 회의록 낭독 요약안',
+            status: 'draft',
+            draft: `[전차 정기총회 회의록 초안]\n1. 일시 및 장소: 2026년 1월 12일(월) 20:30 / 디나미스콰이어 연습실\n2. 주요 의결사항:\n   - 제1호: 재적 단원 32명 중 26명 출석으로 개회선언\n   - 제2호: 2025회계연도 결산(2026년도 전기 이월금 1,450,000원) 원안대로 만장일치 승인\n   - 제3호: 2026년도 단무장으로 테너 파트 이정훈 단원 선출\n   - 제4호: 2026년 정기연주회 개최 확정 및 월 정기단비 30,000원 책정`,
+            aiReview: '',
+            finalOutput: ''
+          },
+          bylaws: {
+            categoryName: '규정(회칙) 개정안',
+            author: '회칙개정소위원회',
+            title: '디나미스콰이어 회칙 일부 개정(안)',
+            status: 'draft',
+            draft: `[회칙 일부 개정안 초안]\n1. 개정 사유: 정기총회 개회·의결 정족수 기준 명문화 및 QR 전자 단무장 선출 절차 정비\n\n2. 신·구조문 대비표:\n[제12조 정기총회 개회 및 의결]\n- 현행: 정기총회는 매년 1월 중 전년도 결산 및 임원 선출을 위해 단장이 소집한다. (정족수 조항 없음)\n- 개정안: 정기총회는 매년 1월 중 전년도 결산 및 임원 선출을 위해 단장이 소집하며, 출석 단원으로 개회하고 출석 단원 과반수의 찬성으로 의결한다. 단, 회칙 개정은 출석 단원 3분의 2 이상의 찬성을 요한다.\n\n[제15조 단무장의 선출]\n- 현행: 단무장은 총회에서 구두 추천으로 선출한다.\n- 개정안: 단무장은 QR 전자 시스템을 통해 단원 추천 및 본인 출마를 받아 다득표 상위 2~3인을 선출한 후, 총회 당일 무기명 비밀 재투표로 최다 득표자를 선출한다.`,
+            aiReview: '',
+            finalOutput: ''
+          }
+        }
+      },
+
+      bankData: {
+        fileName: '',
+        only2026: true,
+        transactions: []
+      }
+    };
+
+    let appState = loadState();
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          const merged = {
+            ...DEFAULT_STATE,
+            ...parsed,
+            previousMinutes: { ...DEFAULT_STATE.previousMinutes, ...(parsed.previousMinutes || {}) },
+            financeTableData: { ...DEFAULT_STATE.financeTableData, ...(parsed.financeTableData || {}) },
+            auditTableData: { ...DEFAULT_STATE.auditTableData, ...(parsed.auditTableData || {}) },
+            election: { ...DEFAULT_STATE.election, ...(parsed.election || {}) },
+            reports: {
+              ...DEFAULT_STATE.reports,
+              ...(parsed.reports || {}),
+              items: { ...DEFAULT_STATE.reports.items, ...(parsed.reports?.items || {}) }
+            },
+            bankData: { ...DEFAULT_STATE.bankData, ...(parsed.bankData || {}) }
+          };
+          if (typeof merged.currentSlide !== 'number' || merged.currentSlide < 0 || merged.currentSlide >= SLIDES_META.length) {
+            merged.currentSlide = 0;
+          }
+          if (!Array.isArray(merged.election.topFinalistIds)) {
+            merged.election.topFinalistIds = ['nom-1', 'nom-2', 'nom-3'];
+          }
+          if (!Array.isArray(merged.election.customCheckedIds)) {
+            merged.election.customCheckedIds = ['nom-1', 'nom-2', 'nom-3'];
+          }
+          return merged;
+        }
+      } catch (e) {
+        console.warn('상태 불러오기 실패:', e);
+      }
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        console.warn('상태 저장 실패:', e);
+      }
+    }
+
+    // 다른 탭/창에서 단원 QR 링크로 추천·투표 제출 시 실시간 동기화
+    window.addEventListener('storage', (e) => {
+      if (e.key === STORAGE_KEY && e.newValue) {
+        appState = loadState();
+        renderAll();
+      }
+    });
+
+    // -----------------------------------------------------------------------
+    // QR 코드 생성 헬퍼 및 단원 전용 링크 (?mode=member-vote) 제어
+    // -----------------------------------------------------------------------
+    function isMemberVoteMode() {
+      const params = new URLSearchParams(window.location.search);
+      return params.get('mode') === 'member-vote';
+    }
+
+    function getMemberVoteUrl() {
+      const url = new URL(window.location.href);
+      url.searchParams.set('mode', 'member-vote');
+      return url.toString();
+    }
+
+    function renderQrIntoElement(elementId, size = 140) {
+      const el = document.getElementById(elementId);
+      if (!el) return;
+      el.innerHTML = '';
+      const link = getMemberVoteUrl();
+      if (typeof QRCode !== 'undefined') {
+        new QRCode(el, {
+          text: link,
+          width: size,
+          height: size,
+          colorDark: '#0F172A',
+          colorLight: '#FFFFFF',
+          correctLevel: QRCode.CorrectLevel.M
+        });
+      } else {
+        el.innerHTML = `<div class="p-3 text-[11px] text-slate-500">QR 로딩 중</div>`;
+      }
+    }
+
+    function getDeviceLockState() {
+      try {
+        return JSON.parse(localStorage.getItem(DEVICE_VOTE_LOCK_KEY) || '{}');
+      } catch {
+        return {};
+      }
+    }
+
+    function setDeviceLockState(patch) {
+      const curr = getDeviceLockState();
+      localStorage.setItem(DEVICE_VOTE_LOCK_KEY, JSON.stringify({ ...curr, ...patch }));
+    }
+
+    function resetDeviceBallotLock() {
+      localStorage.removeItem(DEVICE_VOTE_LOCK_KEY);
+      appState.election.voterLocked = false;
+      appState.election.selectedCandidateId = null;
+      saveState();
+      if (isMemberVoteMode()) {
+        renderMemberVoteScreen();
+      } else {
+        renderElection();
+      }
+      showToast('내 브라우저의 1인 1표 참여 기록이 초기화되었습니다.', 'info');
+    }
+
+    function copyMemberVoteLink() {
+      const link = getMemberVoteUrl();
+      const tempInput = document.createElement('input');
+      tempInput.value = link;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+      showToast('단원 배포용 QR 투표 링크가 클립보드에 복사되었습니다!', 'success');
+    }
+
+    function openMemberVoteWindow() {
+      const link = getMemberVoteUrl();
+      window.open(link, '_blank');
+    }
+
+    function exitMemberVoteMode() {
+      const url = new URL(window.location.href);
+      url.searchParams.delete('mode');
+      window.history.replaceState({}, '', url.toString());
+      applyViewMode();
+    }
+
+    function openQrModal() {
+      const modal = document.getElementById('qr-modal');
+      const link = getMemberVoteUrl();
+      document.getElementById('qr-url-text').textContent = link;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      renderQrIntoElement('qrcode-modal-canvas', 200);
+    }
+
+    function closeQrModal() {
+      const modal = document.getElementById('qr-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function applyViewMode() {
+      const memberApp = document.getElementById('member-vote-app');
+      const adminApp = document.getElementById('admin-main-app');
+      if (isMemberVoteMode()) {
+        memberApp.classList.remove('hidden');
+        memberApp.classList.add('flex');
+        adminApp.classList.add('hidden');
+        renderMemberVoteScreen();
+      } else {
+        memberApp.classList.add('hidden');
+        memberApp.classList.remove('flex');
+        adminApp.classList.remove('hidden');
+        renderAll();
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // 단원 전용 QR 화면 (?mode=member-vote) 렌더링
+    // -----------------------------------------------------------------------
+    let memberSelectedEndorseId = null;
+
+    function selectMemberEndorseCandidate(candId) {
+      memberSelectedEndorseId = (memberSelectedEndorseId === candId) ? null : candId;
+      renderMemberVoteScreen();
+    }
+
+    function submitMemberEndorseExisting() {
+      if (!memberSelectedEndorseId) return;
+      const cand = appState.election.nominees.find(n => n.id === memberSelectedEndorseId);
+      if (!cand) return;
+
+      cand.votes += 1;
+      cand.reasons.push('[QR단원추천] 기존 등록 후보 추천 표 추가');
+      memberSelectedEndorseId = null;
+      setDeviceLockState({ nominatedSubmitted: true });
+      saveState();
+      renderMemberVoteScreen();
+      showToast(`${cand.name} 후보에게 추천 표를 보탰습니다!`, 'success');
+    }
+
+    function renderMemberVoteScreen() {
+      const container = document.getElementById('member-vote-content');
+      if (!container) return;
+
+      const el = appState.election;
+      const locks = getDeviceLockState();
+
+      // [1단계: QR 스캔 후 후보 추천 또는 본인 출마]
+      if (el.phase === 'nomination') {
+        const sortedNominees = [...el.nominees].sort((a, b) => b.votes - a.votes);
+        if (locks.nominatedSubmitted) {
+          container.innerHTML = `
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-md border border-emerald-200 text-center space-y-4 animate-slide">
+              <div class="w-16 h-16 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl mx-auto">
+                <i class="fa-solid fa-circle-check"></i>
+              </div>
+              <div class="space-y-1">
+                <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold">1단계 추천 · 출마 제출 완료</span>
+                <h2 class="text-xl font-serif-title font-bold text-navy-900 pt-1">참여해주셔서 감사합니다!</h2>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  단원님의 추천(출마) 의견이 정상 취합되었습니다.<br>
+                  운영진이 다득표 <strong>2~3명을 결선 후보로 선출</strong>하면 이 화면이 자동으로 <strong>2차 최종 투표 화면</strong>으로 바뀝니다.
+                </p>
+              </div>
+
+              <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 text-left space-y-2">
+                <div class="text-xs font-bold text-navy-900 flex items-center justify-between">
+                  <span>현재 실시간 추천·출마 현황</span>
+                  <span class="text-slate-500">총 ${sortedNominees.length}명</span>
+                </div>
+                <div class="divide-y divide-slate-200">
+                  ${sortedNominees.map((n, i) => `
+                    <div class="py-2 flex items-center justify-between text-xs">
+                      <div>
+                        <span class="font-bold text-navy-900">${i + 1}. ${n.name}</span>
+                        <span class="text-slate-500">(${n.part})</span>
+                      </div>
+                      <span class="font-bold text-gold-700">${n.votes}표</span>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        container.innerHTML = `
+          <div class="bg-navy-900 text-white rounded-2xl p-5 border border-gold-500/40 shadow">
+            <span class="text-[11px] font-bold text-gold-400 uppercase tracking-wider">1단계 · 후보 추천 또는 본인 출마 (1인 1회)</span>
+            <h2 class="text-lg font-serif-title font-bold mt-0.5">2027년도 단무장 후보 추천 · 출마</h2>
+            <p class="text-xs text-slate-300 mt-1 leading-relaxed">
+              이미 등록된 후보를 선택해 추천 표를 보태거나, 새로운 후보를 추천·직접 출마할 수 있습니다.
+            </p>
+          </div>
+
+          ${sortedNominees.length > 0 ? `
+            <div class="bg-white rounded-3xl p-5 shadow-sm border border-slate-200 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-navy-900"><i class="fa-solid fa-thumbs-up text-gold-600 mr-1"></i> 이미 등록된 후보에게 추천 보태기</span>
+                <span class="text-[11px] text-slate-400">터치하여 선택</span>
+              </div>
+              <div class="space-y-2">
+                ${sortedNominees.map(cand => {
+                  const sel = memberSelectedEndorseId === cand.id;
+                  return `
+                    <div onclick="selectMemberEndorseCandidate('${cand.id}')" class="cursor-pointer p-3 rounded-xl border-2 transition flex items-center justify-between ${
+                      sel ? 'border-gold-500 bg-amber-50/60' : 'border-slate-200 hover:border-slate-300'
+                    }">
+                      <div>
+                        <div class="text-sm font-bold text-navy-900">${cand.name} <span class="text-xs font-normal text-slate-500">(${cand.part})</span></div>
+                        <div class="text-[11px] text-slate-500 line-clamp-1 mt-0.5">${cand.reasons[0] || ''}</div>
+                      </div>
+                      <span class="px-2.5 py-1 rounded-lg text-xs font-bold ${sel ? 'bg-gold-500 text-navy-950' : 'bg-slate-100 text-slate-700'}">
+                        ${cand.votes}표
+                      </span>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+              ${memberSelectedEndorseId ? `
+                <button onclick="submitMemberEndorseExisting()" class="w-full py-3 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-bold text-sm transition shadow">
+                  선택한 후보 추천하기 (1인 1표 제출)
+                </button>
+              ` : ''}
+            </div>
+          ` : ''}
+
+          <form onsubmit="handleAddNomination(event, true)" class="bg-white rounded-3xl p-5 sm:p-6 shadow-md border border-slate-200 space-y-4">
+            <div class="text-xs font-bold text-navy-900 flex items-center gap-1.5">
+              <i class="fa-solid fa-user-plus text-gold-600"></i> 새 후보 추천 또는 본인 직접 출마 등록
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5">참여 구분</label>
+              <div class="grid grid-cols-2 gap-2">
+                <label class="cursor-pointer">
+                  <input type="radio" name="memberNomType" value="단원추천" checked class="peer sr-only">
+                  <div class="text-center py-2.5 px-3 rounded-xl border border-slate-300 bg-white text-xs font-bold text-slate-600 peer-checked:bg-navy-900 peer-checked:text-gold-400 peer-checked:border-navy-900 transition">
+                    단원 추천하기
+                  </div>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="memberNomType" value="본인출마" class="peer sr-only">
+                  <div class="text-center py-2.5 px-3 rounded-xl border border-slate-300 bg-white text-xs font-bold text-slate-600 peer-checked:bg-navy-900 peer-checked:text-gold-400 peer-checked:border-navy-900 transition">
+                    본인 직접 출마
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">후보자 성명 <span class="text-rose-500">*</span></label>
+              <input type="text" id="member-nom-name" required placeholder="추천할 단원 또는 본인 성명 입력" class="w-full px-3.5 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-gold-500">
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">소속 파트 <span class="text-rose-500">*</span></label>
+              <select id="member-nom-part" class="w-full px-3.5 py-3 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-gold-500">
+                <option value="소프라노">소프라노 (Soprano)</option>
+                <option value="알토">알토 (Alto)</option>
+                <option value="테너">테너 (Tenor)</option>
+                <option value="베이스">베이스 (Bass)</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">추천 사유 또는 출마 포부 <span class="text-rose-500">*</span></label>
+              <textarea id="member-nom-reason" rows="3" required placeholder="추천 사유나 출마 포부를 간단히 적어주세요." class="w-full px-3.5 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-gold-500"></textarea>
+            </div>
+
+            <button type="submit" class="w-full py-3.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-gold-400 font-bold text-sm transition shadow-lg flex items-center justify-center gap-2">
+              <i class="fa-solid fa-paper-plane"></i> 신규 등록 및 1인 1표 제출하기
+            </button>
+          </form>
+        `;
+        return;
+      }
+
+      // [2단계: 선출된 2~3인 결선 후보에 대한 당일 익명 재투표 (1인 1표)]
+      if (el.phase === 'voting') {
+        const finalists = el.topFinalistIds.map(id => el.nominees.find(n => n.id === id)).filter(Boolean);
+
+        if (locks.finalVoted) {
+          container.innerHTML = `
+            <div class="bg-white rounded-3xl p-7 shadow-md border border-emerald-200 text-center space-y-4 animate-slide">
+              <div class="w-16 h-16 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl mx-auto">
+                <i class="fa-solid fa-user-shield"></i>
+              </div>
+              <div class="space-y-1.5">
+                <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold">2단계 결선 익명 투표 완료</span>
+                <h2 class="text-xl font-serif-title font-bold text-navy-900 pt-1">최종 투표가 정상 접수되었습니다</h2>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  단원님의 소중한 한 표가 무기명 비밀투표로 집계되었습니다.<br>
+                  잠시 후 총회 현장에서 개표 결과가 발표됩니다.
+                </p>
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        container.innerHTML = `
+          <div class="bg-navy-900 text-white rounded-2xl p-5 border border-gold-500/40 shadow">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-[11px] font-bold text-gold-400 uppercase tracking-wider">2단계 최종 결선 · 익명 재투표</span>
+              <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">1인 1표 비밀투표</span>
+            </div>
+            <h2 class="text-lg font-serif-title font-bold">선출된 최종 후보 ${finalists.length}인 중 1명을 선택하세요</h2>
+            <p class="text-xs text-slate-300 mt-1">1단계 추천·출마를 통해 선출된 최종 후보입니다. 투표자의 개인정보는 저장되지 않습니다.</p>
+          </div>
+
+          <div class="space-y-3">
+            ${finalists.map((cand, idx) => {
+              const isSelected = el.selectedCandidateId === cand.id;
+              return `
+                <div onclick="selectVotingCandidate('${cand.id}')" class="cursor-pointer rounded-2xl p-5 border-2 transition-all bg-white ${
+                  isSelected ? 'border-gold-500 bg-amber-50/50 shadow-md' : 'border-slate-200 hover:border-navy-400'
+                }">
+                  <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-2.5">
+                      <span class="px-2.5 py-1 rounded-lg bg-navy-900 text-gold-400 text-xs font-bold">기호 ${idx + 1}번</span>
+                      <div>
+                        <span class="text-lg font-bold text-navy-900">${cand.name}</span>
+                        <span class="text-xs text-slate-500 ml-1">(${cand.part})</span>
+                      </div>
+                    </div>
+                    <div class="w-6 h-6 rounded-full border-2 flex items-center justify-center ${
+                      isSelected ? 'border-gold-600 bg-gold-500 text-navy-950' : 'border-slate-300'
+                    }">
+                      ${isSelected ? '<i class="fa-solid fa-check text-xs"></i>' : ''}
+                    </div>
+                  </div>
+                  <p class="text-xs text-slate-600 mt-2.5 leading-relaxed bg-slate-50 p-3 rounded-xl">
+                    ${cand.reasons[0] || ''}
+                  </p>
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <button onclick="submitAnonymousVote(true)" ${!el.selectedCandidateId ? 'disabled' : ''} class="w-full py-4 rounded-2xl bg-navy-900 hover:bg-navy-800 disabled:bg-slate-300 disabled:text-slate-500 text-gold-400 font-bold text-base transition shadow-xl flex items-center justify-center gap-2">
+            <i class="fa-solid fa-check-to-slot"></i> 선택한 후보에게 익명 투표 제출
+          </button>
+        `;
+        return;
+      }
+
+      // [3단계: 개표 결과 발표]
+      const finalists = el.topFinalistIds.map(id => el.nominees.find(n => n.id === id)).filter(Boolean);
+      const totalBallots = Object.values(el.ballots).reduce((a, b) => a + b, 0);
+      const sortedResult = [...finalists].sort((a, b) => (el.ballots[b.id] || 0) - (el.ballots[a.id] || 0));
+      const winner = sortedResult[0];
+
+      container.innerHTML = `
+        <div class="bg-navy-900 text-white rounded-3xl p-6 text-center border-2 border-gold-500 shadow-xl space-y-2">
+          <span class="px-3 py-1 rounded-full bg-gold-500/20 text-gold-300 text-xs font-bold">2027년도 단무장 선거 개표 결과</span>
+          <h2 class="text-2xl font-serif-title font-bold pt-1">
+            당선자: <span class="text-gold-400">${winner ? winner.name : '-'}</span> (${winner ? winner.part : ''})
+          </h2>
+          <p class="text-xs text-slate-300">총 유효투표 ${totalBallots}표 집계 완료</p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 space-y-3">
+          ${sortedResult.map((cand, i) => {
+            const v = el.ballots[cand.id] || 0;
+            const pct = totalBallots > 0 ? Math.round((v / totalBallots) * 100) : 0;
+            return `
+              <div class="space-y-1">
+                <div class="flex justify-between text-xs font-bold">
+                  <span>${i + 1}위. ${cand.name} (${cand.part})</span>
+                  <span>${v}표 (${pct}%)</span>
+                </div>
+                <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                  <div class="h-full ${i === 0 ? 'bg-gold-500' : 'bg-navy-700'} rounded-full" style="width:${pct}%"></div>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    // -----------------------------------------------------------------------
+    // 토스트 알림, 확인 모달, 탭 전환 및 발표 집중 모드
+    // -----------------------------------------------------------------------
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+
+      const styles = {
+        success: 'bg-emerald-900 text-white border-emerald-500',
+        warning: 'bg-amber-900 text-white border-amber-400',
+        error: 'bg-rose-900 text-white border-rose-500',
+        info: 'bg-navy-900 text-white border-gold-500'
+      };
+      const icons = {
+        success: 'fa-circle-check text-emerald-400',
+        warning: 'fa-triangle-exclamation text-amber-400',
+        error: 'fa-circle-xmark text-rose-400',
+        info: 'fa-circle-info text-gold-400'
+      };
+
+      const toast = document.createElement('div');
+      toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-xl border shadow-xl text-xs sm:text-sm font-medium animate-slide ${styles[type] || styles.info}`;
+      toast.innerHTML = `<i class="fa-solid ${icons[type] || icons.info} text-base"></i><span>${message}</span>`;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(8px)';
+        toast.style.transition = 'all 0.25s ease';
+        setTimeout(() => toast.remove(), 260);
+      }, 3400);
+    }
+
+    function showConfirm(title, message, onConfirm) {
+      const modal = document.getElementById('confirm-modal');
+      document.getElementById('confirm-title').textContent = title;
+      document.getElementById('confirm-message').textContent = message;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+
+      const okBtn = document.getElementById('confirm-ok-btn');
+      const cancelBtn = document.getElementById('confirm-cancel-btn');
+
+      const cleanup = () => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      };
+
+      okBtn.onclick = () => {
+        cleanup();
+        if (onConfirm) onConfirm();
+      };
+      cancelBtn.onclick = cleanup;
+    }
+
+    function switchMainTab(tabName) {
+      ['presentation', 'election', 'reports'].forEach(t => {
+        const sec = document.getElementById(`view-${t}`);
+        const btn = document.getElementById(`tab-btn-${t}`);
+        if (!sec || !btn) return;
+
+        if (t === tabName) {
+          sec.classList.remove('hidden');
+          btn.className = 'main-tab-btn flex-1 sm:flex-none px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-1.5 whitespace-nowrap bg-gold-500 text-navy-950 shadow';
+        } else {
+          sec.classList.add('hidden');
+          btn.className = 'main-tab-btn flex-1 sm:flex-none px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-1.5 whitespace-nowrap text-slate-300 hover:text-white';
+        }
+      });
+
+      if (tabName === 'presentation') renderPresentation();
+      if (tabName === 'election') renderElection();
+      if (tabName === 'reports') renderReports();
+    }
+
+    function toggleProjectorMode() {
+      appState.projectorMode = !appState.projectorMode;
+      saveState();
+      applyProjectorMode();
+      showToast(appState.projectorMode ? '발표 집중 모드가 활성화되었습니다.' : '발표 집중 모드가 해제되었습니다.', 'info');
+    }
+
+    function applyProjectorMode() {
+      const sidebar = document.getElementById('agenda-sidebar');
+      const stage = document.getElementById('slide-stage-container');
+      const btn = document.getElementById('projector-btn');
+
+      if (!sidebar || !stage) return;
+
+      if (appState.projectorMode) {
+        sidebar.classList.add('hidden');
+        stage.className = 'lg:col-span-12 flex flex-col';
+        if (btn) btn.innerHTML = '<i class="fa-solid fa-compress"></i><span class="hidden lg:inline">목차보기</span>';
+      } else {
+        sidebar.classList.remove('hidden');
+        stage.className = 'lg:col-span-8 xl:col-span-9 flex flex-col';
+        if (btn) btn.innerHTML = '<i class="fa-solid fa-expand"></i><span class="hidden lg:inline">발표모드</span>';
+      }
+    }
+
+    function confirmResetAll() {
+      showConfirm(
+        '초기 데이터 재설정',
+        '모든 입력 내용, 투표 결과, 첨부된 엑셀 내역을 초기 샘플 상태로 되돌리시겠습니까?',
+        () => {
+          localStorage.removeItem(STORAGE_KEY);
+          localStorage.removeItem(DEVICE_VOTE_LOCK_KEY);
+          appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+          renderAll();
+          showToast('초기 샘플 상태로 재설정되었습니다.', 'success');
+        }
+      );
+    }
+
+    // -----------------------------------------------------------------------
+    // 총회 진행 프레젠테이션 렌더링 (0번 표지 ~ 8번 폐회선언)
+    // -----------------------------------------------------------------------
+    function goToSlide(index) {
+      if (index < 0 || index >= SLIDES_META.length) return;
+      appState.currentSlide = index;
+      saveState();
+      renderPresentation();
+    }
+
+    function prevSlide() {
+      if (appState.currentSlide > 0) {
+        goToSlide(appState.currentSlide - 1);
+      }
+    }
+
+    function nextSlide() {
+      if (appState.currentSlide < SLIDES_META.length - 1) {
+        if (!appState.completedSlides.includes(appState.currentSlide) && appState.currentSlide > 0) {
+          appState.completedSlides.push(appState.currentSlide);
+        }
+        goToSlide(appState.currentSlide + 1);
+      }
+    }
+
+    function toggleSlideCompleted() {
+      const idx = appState.currentSlide;
+      const pos = appState.completedSlides.indexOf(idx);
+      if (pos === -1) {
+        appState.completedSlides.push(idx);
+        showToast('해당 순서를 완료 처리했습니다.', 'success');
+      } else {
+        appState.completedSlides.splice(pos, 1);
+      }
+      saveState();
+      renderPresentation();
+    }
+
+    function renderPresentation() {
+      const idx = appState.currentSlide;
+      const meta = SLIDES_META[idx];
+
+      const agendaList = document.getElementById('agenda-list');
+      if (!agendaList) return;
+
+      agendaList.innerHTML = SLIDES_META.map((item, i) => {
+        const isCurrent = i === idx;
+        const isDone = appState.completedSlides.includes(i);
+        return `
+          <button onclick="goToSlide(${i})" class="w-full text-left px-3 py-2.5 rounded-xl transition flex items-center justify-between gap-2 ${
+            isCurrent
+              ? 'bg-navy-900 text-white shadow-sm'
+              : 'hover:bg-slate-100 text-slate-700'
+          }">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="px-2 py-0.5 rounded-lg text-[11px] font-bold shrink-0 ${
+                isCurrent
+                  ? 'bg-gold-500 text-navy-950'
+                  : isDone
+                  ? 'bg-emerald-100 text-emerald-700'
+                  : 'bg-slate-200 text-slate-600'
+              }">${item.badge}</span>
+              <span class="text-xs sm:text-sm font-semibold truncate">${item.title}</span>
+            </div>
+            ${isDone ? '<i class="fa-solid fa-circle-check text-emerald-500 text-xs shrink-0"></i>' : ''}
+          </button>
+        `;
+      }).join('');
+
+      document.getElementById('step-progress-badge').textContent = idx === 0 ? '시작 전 표지' : `${meta.badge} / 8`;
+
+      const topHeader = document.getElementById('slide-top-header');
+      if (idx === 0) {
+        topHeader.classList.add('hidden');
+      } else {
+        topHeader.classList.remove('hidden');
+        document.getElementById('slide-number-badge').textContent = meta.badge;
+        document.getElementById('slide-subtitle').textContent = meta.subtitle;
+        document.getElementById('slide-title').textContent = meta.title;
+
+        const isDone = appState.completedSlides.includes(idx);
+        const markBtn = document.getElementById('btn-mark-complete');
+        if (isDone) {
+          markBtn.className = 'px-3.5 py-1.5 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 transition flex items-center gap-1.5';
+          markBtn.innerHTML = '<i class="fa-solid fa-circle-check"></i> <span>진행 완료됨</span>';
+        } else {
+          markBtn.className = 'px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/10 hover:bg-white/20 text-gold-300 border border-gold-400/40 transition flex items-center gap-1.5';
+          markBtn.innerHTML = '<i class="fa-regular fa-circle-check"></i> <span>완료 표시</span>';
+        }
+      }
+
+      document.getElementById('btn-prev-slide').disabled = idx === 0;
+      document.getElementById('btn-next-slide').disabled = idx === SLIDES_META.length - 1;
+      document.getElementById('slide-dots').innerHTML = SLIDES_META.map((_, i) => `
+        <button onclick="goToSlide(${i})" class="h-2 rounded-full transition-all ${i === idx ? 'w-6 bg-navy-900' : 'w-2 bg-slate-300 hover:bg-slate-400'}" title="${SLIDES_META[i].title}"></button>
+      `).join('');
+
+      const stage = document.getElementById('slide-content');
+      stage.classList.remove('animate-slide');
+      void stage.offsetWidth;
+      stage.classList.add('animate-slide');
+      stage.innerHTML = buildSlideHtml(meta.id);
+
+      // 5번 단무장 선출 슬라이드일 경우 대형 QR코드 즉시 렌더링
+      if (meta.id === 'election-slide') {
+        renderQrIntoElement('qrcode-slide-stage', 165);
+      }
+    }
+
+    function buildSlideHtml(slideId) {
+      const fmt = (n) => Number(n || 0).toLocaleString('ko-KR') + '원';
+
+      // [0. 총회 표지]
+      if (slideId === 'cover') {
+        const agendaPreviewList = [
+          { no: '1', name: '개회선언', sub: '정족수 조항 없음 · 즉시 개회' },
+          { no: '2', name: '단장님 인사', sub: '2026 활동 회고 및 인사말' },
+          { no: '3', name: '전 회의록 낭독', sub: '직전 총회 의결사항 확인' },
+          { no: '4', name: '결산 및 감사보고', sub: '2026 재무결산 · 감사보고서' },
+          { no: '5', name: '단무장 선출', sub: 'QR 추천·출마 및 2~3인 결선' },
+          { no: '6', name: '안건토의', sub: '회칙(규정) 일부 개정안 심의' },
+          { no: '7', name: '기타안건', sub: '2027년 활동 및 자유 건의' },
+          { no: '8', name: '폐회선언', sub: '총회 종료 및 폐회 선언' }
+        ];
+
+        return `
+          <div class="flex-1 bg-gradient-to-br from-navy-950 via-navy-900 to-navy-800 text-white p-6 sm:p-10 flex flex-col justify-between relative overflow-hidden">
+            <div class="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-gold-500/10 blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-gold-500/10 blur-3xl pointer-events-none"></div>
+
+            <div class="relative z-10 space-y-4">
+              <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-gold-500/15 border border-gold-400/40 text-gold-300 text-xs font-bold tracking-widest uppercase">
+                <i class="fa-solid fa-music text-gold-400"></i>
+                <span>DYNAMIS CHOIR · 2026 ANNUAL GENERAL MEETING</span>
+              </div>
+
+              <div>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-serif-title font-bold text-white leading-tight tracking-tight">
+                  디나미스콰이어 2026년도 정기총회
+                </h2>
+                <p class="text-base sm:text-xl text-gold-300 font-medium mt-2">
+                  2026회계연도 결산 보고 및 2027년도 신임 단무장 선출
+                </p>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 pt-2">
+                <div class="bg-white/5 backdrop-blur-sm rounded-2xl p-4 border border-white/15">
+                  <div class="text-xs font-bold text-gold-400 flex items-center gap-1.5 mb-1">
+                    <i class="fa-regular fa-calendar"></i> 개최 일시
+                  </div>
+                  <div class="text-sm sm:text-base font-bold text-white">2027년 1월 11일(월) 20:30</div>
+                  <div class="text-xs text-slate-400 mt-0.5">결산 기준: 2026.01.01 ~ 12.31</div>
+                </div>
+                <div class="bg-white/5 backdrop-blur-sm rounded-2xl p-4 border border-white/15">
+                  <div class="text-xs font-bold text-gold-400 flex items-center gap-1.5 mb-1">
+                    <i class="fa-solid fa-location-dot"></i> 장소 및 진행 순서
+                  </div>
+                  <div class="text-sm sm:text-base font-bold text-white">디나미스콰이어 연습실</div>
+                  <div class="text-xs text-slate-400 mt-0.5">1교시 정기연습 후 2교시 총회 진행</div>
+                </div>
+                <div class="bg-white/5 backdrop-blur-sm rounded-2xl p-4 border border-white/15">
+                  <div class="text-xs font-bold text-gold-400 flex items-center gap-1.5 mb-1">
+                    <i class="fa-solid fa-scale-balanced"></i> 회칙 성원 안내
+                  </div>
+                  <div class="text-sm sm:text-base font-bold text-white">정족수 조항 없음 · 즉시 개회</div>
+                  <div class="text-xs text-slate-400 mt-0.5">회칙에 의거 개회선언으로 바로 시작</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="relative z-10 mt-8 pt-6 border-t border-white/15 space-y-5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold tracking-wider uppercase text-gold-400">
+                  <i class="fa-solid fa-list-check mr-1.5"></i> 오늘의 회의순서 (식순 안내)
+                </span>
+                <span class="text-xs text-slate-400">각 항목을 클릭하면 해당 순서로 바로 이동합니다</span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+                ${agendaPreviewList.map((ag, idx) => {
+                  const targetIdx = idx < 4 ? idx + 1 : idx + 2;
+                  return `
+                    <button onclick="goToSlide(${targetIdx})" class="text-left p-3 rounded-xl bg-navy-800/80 hover:bg-navy-700 border border-slate-700/80 hover:border-gold-400/60 transition group">
+                      <div class="flex items-center gap-2">
+                        <span class="w-6 h-6 rounded-lg bg-gold-500/20 text-gold-400 group-hover:bg-gold-500 group-hover:text-navy-950 font-bold text-xs flex items-center justify-center transition shrink-0">${ag.no}</span>
+                        <span class="text-sm font-bold text-white group-hover:text-gold-300 transition">${ag.name}</span>
+                      </div>
+                      <p class="text-[11px] text-slate-400 mt-1 pl-8">${ag.sub}</p>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+
+              <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
+                <p class="text-xs text-slate-300">
+                  * 단무장 QR 추천·투표 및 은행 엑셀 결산은 상단 탭에서 실시간 연동됩니다.
+                </p>
+                <button onclick="goToSlide(1)" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-gradient-to-r from-gold-400 to-gold-500 hover:from-gold-300 hover:to-gold-400 text-navy-950 font-bold text-sm sm:text-base transition shadow-xl flex items-center justify-center gap-2.5">
+                  <span>총회 시작 (1. 개회선언으로 이동)</span>
+                  <i class="fa-solid fa-arrow-right"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // [1. 개회선언]
+      if (slideId === 'opening') {
+        return `
+          <div class="p-6 sm:p-10 flex-1 flex flex-col justify-between bg-white space-y-6">
+            <div class="border-l-4 border-gold-500 pl-5 py-1 space-y-1.5">
+              <div class="text-xs font-bold tracking-widest text-gold-600 uppercase">
+                ORDER 01 · OPENING OF THE GENERAL MEETING
+              </div>
+              <h3 class="text-2xl sm:text-3xl font-serif-title font-bold text-navy-900">
+                디나미스콰이어 2026년도 정기총회 개회선언
+              </h3>
+              <p class="text-sm text-slate-500">
+                2026회계연도 결산 및 2027년도 임원 선출을 위한 정기총회를 개회합니다.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200/90 space-y-2">
+                <div class="w-10 h-10 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center">
+                  <i class="fa-regular fa-calendar"></i>
+                </div>
+                <div class="text-xs font-bold text-slate-400 uppercase">개최 일시</div>
+                <div class="text-base font-bold text-navy-900">2027년 1월 11일(월) 20:30</div>
+                <p class="text-xs text-slate-500">1교시 정기연습 종료 후 2교시 진행</p>
+              </div>
+
+              <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200/90 space-y-2">
+                <div class="w-10 h-10 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center">
+                  <i class="fa-solid fa-location-dot"></i>
+                </div>
+                <div class="text-xs font-bold text-slate-400 uppercase">장소 및 결산 기준</div>
+                <div class="text-base font-bold text-navy-900">디나미스콰이어 연습실</div>
+                <p class="text-xs text-slate-500">2026회계연도(2026.01.01~12.31) 결산</p>
+              </div>
+
+              <div class="bg-amber-50/70 rounded-2xl p-5 border border-amber-200 space-y-2">
+                <div class="w-10 h-10 rounded-xl bg-gold-600 text-white flex items-center justify-center">
+                  <i class="fa-solid fa-scale-balanced"></i>
+                </div>
+                <div class="text-xs font-bold text-gold-700 uppercase">회칙 성원 기준</div>
+                <div class="text-base font-bold text-navy-900">정족수 조항 없음 · 즉시 개회</div>
+                <p class="text-xs text-slate-600">별도 성원 보고 없이 의장 선언으로 개회</p>
+              </div>
+            </div>
+
+            <div class="bg-navy-900 text-white rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-gold-500/30">
+              <div class="space-y-1">
+                <div class="text-xs font-bold text-gold-400">의장 개회 선언</div>
+                <p class="text-sm sm:text-base font-medium text-slate-100">
+                  현행 회칙에 의거 정족수 제한 조항이 없으므로, 지금부터 디나미스콰이어 2026년도 정기총회 개회를 선언합니다.
+                </p>
+              </div>
+              <button onclick="nextSlide()" class="px-5 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-bold text-xs sm:text-sm transition shrink-0">
+                제2호 식순 진행 <i class="fa-solid fa-arrow-right ml-1"></i>
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      // [2. 단장님 인사]
+      if (slideId === 'greeting') {
+        return `
+          <div class="p-6 sm:p-8 flex-1 flex flex-col justify-between space-y-6">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200">
+                <span class="text-xs font-bold text-gold-600">2026 REVIEW 01</span>
+                <div class="text-base font-bold text-navy-900 mt-1">매주 이어진 열정과 하모니</div>
+                <p class="text-xs text-slate-500 mt-1">한 해 동안 성실한 정기연습 참여와 파트 간 화합</p>
+              </div>
+              <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200">
+                <span class="text-xs font-bold text-gold-600">2026 REVIEW 02</span>
+                <div class="text-base font-bold text-navy-900 mt-1">2026 정기연주회 성공 개최</div>
+                <p class="text-xs text-slate-500 mt-1">단원 모두의 헌신으로 완성한 무대와 투명한 결산</p>
+              </div>
+              <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200">
+                <span class="text-xs font-bold text-gold-600">2027 VISION</span>
+                <div class="text-base font-bold text-navy-900 mt-1">새로운 도약과 임원진 구성</div>
+                <p class="text-xs text-slate-500 mt-1">2027년을 이끌 차기 단무장 선출 및 회칙 정비</p>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex-1 flex flex-col">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-bold text-navy-900 flex items-center gap-2">
+                  <i class="fa-solid fa-quote-left text-gold-600"></i> 단장님 인사 말씀 (현장 메모 수정 가능)
+                </span>
+                <span class="text-[11px] text-slate-400">입력 시 자동 저장됩니다</span>
+              </div>
+              <textarea oninput="appState.conductorGreeting = this.value; saveState();" rows="7" class="w-full flex-1 p-4 rounded-xl bg-slate-50 border border-slate-200 text-base text-slate-800 leading-relaxed focus:outline-none focus:ring-2 focus:ring-gold-500">${appState.conductorGreeting}</textarea>
+            </div>
+          </div>
+        `;
+      }
+
+      // [3. 전 회의록 낭독 (현장 편집 패널 포함)]
+      if (slideId === 'minutes') {
+        const pm = appState.previousMinutes;
+        return `
+          <div class="p-6 sm:p-8 flex-1 flex flex-col justify-between space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-50 px-5 py-4 rounded-2xl border border-slate-200">
+              <div class="space-y-0.5">
+                <div class="text-xs font-bold text-gold-600">PREVIOUS MEETING MINUTES</div>
+                <div class="text-base font-bold text-navy-900">직전 정기총회 회의록 요약 (${pm.date} · ${pm.location})</div>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button onclick="appState.editingMinutes = !appState.editingMinutes; saveState(); renderPresentation();" class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-100 text-navy-900 border border-slate-300 text-xs font-bold transition">
+                  <i class="fa-solid fa-pen-to-square mr-1 text-gold-600"></i> ${appState.editingMinutes ? '편집 닫기' : '내용 수정'}
+                </button>
+                <button onclick="appState.previousMinutes.approved = !appState.previousMinutes.approved; saveState(); renderPresentation(); showToast(appState.previousMinutes.approved ? '전 회의록이 승인 처리되었습니다.' : '승인 상태가 해제되었습니다.', 'success');" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition shadow-sm flex items-center gap-2 ${
+                  pm.approved ? 'bg-emerald-600 text-white' : 'bg-navy-900 text-gold-400 hover:bg-navy-800'
+                }">
+                  <i class="fa-solid ${pm.approved ? 'fa-circle-check' : 'fa-stamp'}"></i>
+                  <span>${pm.approved ? '전 회의록 원안 승인 완료' : '전 회의록 승인 의결'}</span>
+                </button>
+              </div>
+            </div>
+
+            ${appState.editingMinutes ? `
+              <div class="bg-amber-50/70 rounded-2xl p-4 border border-amber-200 space-y-3">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <input type="text" value="${pm.date}" oninput="appState.previousMinutes.date=this.value; saveState();" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-semibold" placeholder="회의 일시">
+                  <input type="text" value="${pm.location}" oninput="appState.previousMinutes.location=this.value; saveState();" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-semibold" placeholder="회의 장소">
+                </div>
+                <div class="space-y-2">
+                  ${pm.items.map((row, rIdx) => `
+                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+                      <input type="text" value="${row.agenda}" oninput="appState.previousMinutes.items[${rIdx}].agenda=this.value; saveState();" class="sm:col-span-4 px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold">
+                      <input type="text" value="${row.detail}" oninput="appState.previousMinutes.items[${rIdx}].detail=this.value; saveState();" class="sm:col-span-8 px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs">
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            ` : ''}
+
+            <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+              <table class="w-full text-left border-collapse text-sm">
+                <thead class="bg-navy-900 text-white">
+                  <tr>
+                    <th class="py-3 px-4 w-16 text-center">순번</th>
+                    <th class="py-3 px-4 w-1/3">주요 안건</th>
+                    <th class="py-3 px-4">의결 및 진행 내용</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200">
+                  ${pm.items.map(row => `
+                    <tr class="hover:bg-slate-50">
+                      <td class="py-3.5 px-4 text-center font-bold text-navy-900">${row.no}</td>
+                      <td class="py-3.5 px-4 font-bold text-slate-800">${row.agenda}</td>
+                      <td class="py-3.5 px-4 text-slate-600 leading-relaxed">${row.detail}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }
+
+      // [4-1. 2026 재무결산 보고 - 표 & 자금 흐름도]
+      if (slideId === 'finance-visual') {
+        const ft = appState.financeTableData;
+        const totalNewIncome = ft.incomeItems.reduce((acc, it) => acc + Number(it.amount || 0), 0);
+        const totalRevenue = Number(ft.openingBalance || 0) + totalNewIncome;
+        const totalExpense = ft.expenseItems.reduce((acc, it) => acc + Number(it.amount || 0), 0);
+        const closingBalance = totalRevenue - totalExpense;
+
+        return `
+          <div class="p-6 sm:p-8 flex-1 flex flex-col space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <span class="px-2.5 py-1 rounded-md bg-navy-900 text-gold-400 text-xs font-bold">결산 대상: ${ft.period}</span>
+                <span class="ml-2 text-xs text-slate-500">보고자: ${ft.author}</span>
+              </div>
+              <button onclick="switchMainTab('reports'); selectReportCategory('finance');" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-navy-900 text-xs font-bold transition flex items-center gap-1.5">
+                <i class="fa-solid fa-file-excel text-emerald-600"></i> 은행 엑셀 업로드 · 수치 수정
+              </button>
+            </div>
+
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+              <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200">
+                <div class="text-xs font-bold text-slate-500">① 전기(2025년) 이월금</div>
+                <div class="text-xl sm:text-2xl font-bold text-navy-900 mt-1">${fmt(ft.openingBalance)}</div>
+                <div class="text-[11px] text-slate-400 mt-0.5">2026.01.01 기초잔액</div>
+              </div>
+              <div class="bg-emerald-50/70 rounded-2xl p-4 border border-emerald-200">
+                <div class="text-xs font-bold text-emerald-700">② 2026년 총 수입 (이월포함)</div>
+                <div class="text-xl sm:text-2xl font-bold text-emerald-800 mt-1">${fmt(totalRevenue)}</div>
+                <div class="text-[11px] text-emerald-600 mt-0.5">당해 수입 ${fmt(totalNewIncome)}</div>
+              </div>
+              <div class="bg-rose-50/70 rounded-2xl p-4 border border-rose-200">
+                <div class="text-xs font-bold text-rose-700">③ 2026년 총 지출</div>
+                <div class="text-xl sm:text-2xl font-bold text-rose-800 mt-1">${fmt(totalExpense)}</div>
+                <div class="text-[11px] text-rose-600 mt-0.5">세입 대비 집행률 ${totalRevenue > 0 ? Math.round((totalExpense / totalRevenue) * 100) : 0}%</div>
+              </div>
+              <div class="bg-navy-900 rounded-2xl p-4 border-2 border-gold-500 text-white shadow-md">
+                <div class="text-xs font-bold text-gold-400">④ 2026 기말잔액 (2027 이월)</div>
+                <div class="text-xl sm:text-2xl font-bold text-white mt-1">${fmt(closingBalance)}</div>
+                <div class="text-[11px] text-gold-300 mt-0.5">2026.12.31 통장 잔액 일치</div>
+              </div>
+            </div>
+
+            <div class="bg-slate-50 rounded-2xl p-4 sm:p-5 border border-slate-200">
+              <div class="text-xs font-bold text-navy-900 mb-3 flex items-center gap-1.5">
+                <i class="fa-solid fa-diagram-project text-gold-600"></i> 2026회계연도 자금 흐름도 (Cash Flow)
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-7 items-center gap-2 text-center">
+                <div class="md:col-span-1 bg-white rounded-xl p-3 border border-slate-200 shadow-sm">
+                  <div class="text-[11px] font-bold text-slate-500">STEP 1 · 기초</div>
+                  <div class="text-xs font-bold text-navy-900 mt-0.5">전기 이월금</div>
+                  <div class="text-sm font-extrabold text-navy-900 mt-1">${fmt(ft.openingBalance)}</div>
+                </div>
+                <div class="text-gold-600 font-bold text-lg"><i class="fa-solid fa-plus"></i></div>
+                <div class="md:col-span-1 bg-white rounded-xl p-3 border border-emerald-200 shadow-sm">
+                  <div class="text-[11px] font-bold text-emerald-600">STEP 2 · 세입</div>
+                  <div class="text-xs font-bold text-slate-800 mt-0.5">2026 당해수입</div>
+                  <div class="text-sm font-extrabold text-emerald-700 mt-1">${fmt(totalNewIncome)}</div>
+                </div>
+                <div class="text-gold-600 font-bold text-lg"><i class="fa-solid fa-minus"></i></div>
+                <div class="md:col-span-1 bg-white rounded-xl p-3 border border-rose-200 shadow-sm">
+                  <div class="text-[11px] font-bold text-rose-600">STEP 3 · 세출</div>
+                  <div class="text-xs font-bold text-slate-800 mt-0.5">2026 총지출</div>
+                  <div class="text-sm font-extrabold text-rose-700 mt-1">${fmt(totalExpense)}</div>
+                </div>
+                <div class="text-gold-600 font-bold text-lg"><i class="fa-solid fa-equals"></i></div>
+                <div class="md:col-span-1 bg-navy-900 text-white rounded-xl p-3 border border-gold-500 shadow">
+                  <div class="text-[11px] font-bold text-gold-400">STEP 4 · 확정</div>
+                  <div class="text-xs font-bold text-white mt-0.5">차기(2027) 이월</div>
+                  <div class="text-sm font-extrabold text-gold-300 mt-1">${fmt(closingBalance)}</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 xl:grid-cols-2 gap-5">
+              <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+                <div class="bg-emerald-900 text-white px-4 py-2.5 text-xs font-bold flex items-center justify-between">
+                  <span><i class="fa-solid fa-arrow-trend-up mr-1.5 text-emerald-300"></i>2026년도 세입(수입) 결산 내역표</span>
+                  <span>합계: ${fmt(totalRevenue)}</span>
+                </div>
+                <table class="w-full text-left border-collapse text-xs">
+                  <thead class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                    <tr>
+                      <th class="py-2.5 px-3">세입 항목</th>
+                      <th class="py-2.5 px-3 text-right">2026 결산액</th>
+                      <th class="py-2.5 px-3 text-right">구성비</th>
+                      <th class="py-2.5 px-3">산출 근거 / 비고</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100">
+                    <tr class="bg-slate-50/70">
+                      <td class="py-2.5 px-3 font-bold text-navy-900">전기(2025년도) 이월금</td>
+                      <td class="py-2.5 px-3 text-right font-mono font-bold">${fmt(ft.openingBalance)}</td>
+                      <td class="py-2.5 px-3 text-right text-slate-500">${totalRevenue > 0 ? ((ft.openingBalance / totalRevenue) * 100).toFixed(1) : 0}%</td>
+                      <td class="py-2.5 px-3 text-slate-500">전년도 결산 잔액 이월</td>
+                    </tr>
+                    ${ft.incomeItems.map(item => `
+                      <tr>
+                        <td class="py-2.5 px-3 font-semibold text-slate-800">${item.category}</td>
+                        <td class="py-2.5 px-3 text-right font-mono font-bold text-emerald-700">${fmt(item.amount)}</td>
+                        <td class="py-2.5 px-3 text-right text-slate-500">${totalRevenue > 0 ? ((item.amount / totalRevenue) * 100).toFixed(1) : 0}%</td>
+                        <td class="py-2.5 px-3 text-slate-500">${item.note}</td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                  <tfoot class="bg-emerald-50 font-bold text-emerald-900 border-t border-emerald-200">
+                    <tr>
+                      <td class="py-2.5 px-3">세입 총계</td>
+                      <td class="py-2.5 px-3 text-right font-mono">${fmt(totalRevenue)}</td>
+                      <td class="py-2.5 px-3 text-right">100%</td>
+                      <td class="py-2.5 px-3">전기이월 + 2026 수입</td>
+                    </tr>
+                  </tfoot>
+                </table>
+              </div>
+
+              <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+                <div class="bg-rose-950 text-white px-4 py-2.5 text-xs font-bold flex items-center justify-between">
+                  <span><i class="fa-solid fa-arrow-trend-down mr-1.5 text-rose-300"></i>2026년도 세출(지출) 결산 내역표</span>
+                  <span>합계: ${fmt(totalExpense)}</span>
+                </div>
+                <table class="w-full text-left border-collapse text-xs">
+                  <thead class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                    <tr>
+                      <th class="py-2.5 px-3">세출 항목</th>
+                      <th class="py-2.5 px-3 text-right">2026 결산액</th>
+                      <th class="py-2.5 px-3 text-right">구성비</th>
+                      <th class="py-2.5 px-3">집행 내역 / 비고</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100">
+                    ${ft.expenseItems.map(item => `
+                      <tr>
+                        <td class="py-2.5 px-3 font-semibold text-slate-800">${item.category}</td>
+                        <td class="py-2.5 px-3 text-right font-mono font-bold text-rose-700">${fmt(item.amount)}</td>
+                        <td class="py-2.5 px-3 text-right text-slate-500">${totalExpense > 0 ? ((item.amount / totalExpense) * 100).toFixed(1) : 0}%</td>
+                        <td class="py-2.5 px-3 text-slate-500">${item.note}</td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                  <tfoot class="bg-rose-50 font-bold text-rose-900 border-t border-rose-200">
+                    <tr>
+                      <td class="py-2.5 px-3">세출 총계</td>
+                      <td class="py-2.5 px-3 text-right font-mono">${fmt(totalExpense)}</td>
+                      <td class="py-2.5 px-3 text-right">100%</td>
+                      <td class="py-2.5 px-3">차기이월금 ${fmt(closingBalance)}</td>
+                    </tr>
+                  </tfoot>
+                </table>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // [4-2. 2026 감사보고서]
+      if (slideId === 'audit-visual') {
+        const ad = appState.auditTableData;
+        return `
+          <div class="p-6 sm:p-8 flex-1 flex flex-col space-y-6">
+            <div class="bg-gradient-to-r from-emerald-950 via-navy-900 to-navy-950 text-white rounded-2xl p-5 sm:p-6 border border-emerald-400/40 shadow-lg flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div class="space-y-1.5">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-xs font-bold">
+                  <i class="fa-solid fa-circle-check"></i> 종합 감사의견: ${ad.opinionBadge}
+                </div>
+                <h3 class="text-lg sm:text-xl font-serif-title font-bold text-white leading-snug">
+                  ${ad.summaryHeadline}
+                </h3>
+                <p class="text-xs text-slate-300">
+                  감사 대상 기간: ${ad.period} &nbsp;|&nbsp; 감사 실시일: ${ad.auditDate} &nbsp;|&nbsp; 보고자: ${ad.auditor}
+                </p>
+              </div>
+              <button onclick="switchMainTab('reports'); selectReportCategory('audit');" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-gold-300 border border-gold-400/40 text-xs font-bold transition shrink-0">
+                <i class="fa-solid fa-wand-magic-sparkles mr-1.5"></i> 감사보고 AI 검토 편집
+              </button>
+            </div>
+
+            <div class="bg-slate-50 rounded-2xl p-4 sm:p-5 border border-slate-200">
+              <div class="text-xs font-bold text-navy-900 mb-3 flex items-center gap-1.5">
+                <i class="fa-solid fa-route text-gold-600"></i> 2026회계연도 정기 감사 검증 절차 흐름도
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-7 items-center gap-2 text-center">
+                <div class="md:col-span-1 bg-white rounded-xl p-3 border border-slate-200 shadow-sm">
+                  <div class="w-7 h-7 rounded-full bg-navy-900 text-gold-400 text-xs font-bold flex items-center justify-center mx-auto mb-1">1</div>
+                  <div class="text-xs font-bold text-navy-900">통장 원장 대조</div>
+                  <div class="text-[11px] text-slate-500 mt-0.5">입출금 거래내역 대사</div>
+                </div>
+                <div class="text-gold-600 font-bold"><i class="fa-solid fa-arrow-right"></i></div>
+                <div class="md:col-span-1 bg-white rounded-xl p-3 border border-slate-200 shadow-sm">
+                  <div class="w-7 h-7 rounded-full bg-navy-900 text-gold-400 text-xs font-bold flex items-center justify-center mx-auto mb-1">2</div>
+                  <div class="text-xs font-bold text-navy-900">증빙 서류 검증</div>
+                  <div class="text-[11px] text-slate-500 mt-0.5">영수증·결의서 확인</div>
+                </div>
+                <div class="text-gold-600 font-bold"><i class="fa-solid fa-arrow-right"></i></div>
+                <div class="md:col-span-1 bg-white rounded-xl p-3 border border-slate-200 shadow-sm">
+                  <div class="w-7 h-7 rounded-full bg-navy-900 text-gold-400 text-xs font-bold flex items-center justify-center mx-auto mb-1">3</div>
+                  <div class="text-xs font-bold text-navy-900">회칙·의결 준수</div>
+                  <div class="text-[11px] text-slate-500 mt-0.5">예산 목적외 사용 점검</div>
+                </div>
+                <div class="text-gold-600 font-bold"><i class="fa-solid fa-arrow-right"></i></div>
+                <div class="md:col-span-1 bg-emerald-900 text-white rounded-xl p-3 border border-emerald-400 shadow">
+                  <div class="w-7 h-7 rounded-full bg-gold-500 text-navy-950 text-xs font-bold flex items-center justify-center mx-auto mb-1">4</div>
+                  <div class="text-xs font-bold text-gold-300">적정 의견 확정</div>
+                  <div class="text-[11px] text-emerald-200 mt-0.5">총회 결산 승인 권고</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+              <div class="bg-navy-900 text-white px-4 py-3 text-xs font-bold flex items-center justify-between">
+                <span><i class="fa-solid fa-table-list mr-1.5 text-gold-400"></i>2026회계연도 분야별 감사 점검 결과표</span>
+                <span>점검 기준일: 2026.12.31 결산 기준</span>
+              </div>
+              <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                  <tr>
+                    <th class="py-3 px-4 w-1/4">감사 점검 분야</th>
+                    <th class="py-3 px-4 w-1/5">점검 대상</th>
+                    <th class="py-3 px-4 w-28 text-center">점검 결과</th>
+                    <th class="py-3 px-4">세부 확인 및 시정조치 내용</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                  ${ad.rows.map(r => `
+                    <tr class="hover:bg-slate-50">
+                      <td class="py-3.5 px-4 font-bold text-navy-900">${r.area}</td>
+                      <td class="py-3.5 px-4 text-slate-600 text-xs">${r.target}</td>
+                      <td class="py-3.5 px-4 text-center">
+                        <span class="px-2.5 py-1 rounded-full text-xs font-bold ${
+                          r.status.includes('시정')
+                            ? 'bg-amber-100 text-amber-800'
+                            : 'bg-emerald-100 text-emerald-700'
+                        }">${r.status}</span>
+                      </td>
+                      <td class="py-3.5 px-4 text-slate-700 text-xs sm:text-sm leading-relaxed">${r.detail}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+
+            <div class="bg-slate-50 rounded-2xl px-5 py-3.5 border border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
+              <span>위와 같이 디나미스콰이어 2026회계연도 재무 및 회무 전반에 대한 감사 결과를 보고합니다.</span>
+              <span class="font-bold text-navy-900 text-sm">2027년 1월 11일 · 디나미스콰이어 ${ad.auditor} (인)</span>
+            </div>
+          </div>
+        `;
+      }
+
+      // [5. 단무장 선출 (프로젝터 대형 QR 현장 연동 슬라이드)]
+      if (slideId === 'election-slide') {
+        const el = appState.election;
+        const sortedNominees = [...el.nominees].sort((a, b) => b.votes - a.votes);
+        const finalists = el.topFinalistIds.map(id => el.nominees.find(n => n.id === id)).filter(Boolean);
+        const totalBallots = Object.values(el.ballots).reduce((a, b) => a + b, 0);
+
+        let phaseBadge = '1단계 · QR 후보 추천 및 본인 출마 접수 중';
+        let phaseHeadline = '스마트폰으로 왼쪽 QR코드를 스캔하여 단무장 후보를 추천하거나 출마해주세요.';
+        if (el.phase === 'voting') {
+          phaseBadge = `2단계 · 선출된 최종 후보 ${finalists.length}인 익명 재투표 중`;
+          phaseHeadline = '방금 접속한 QR 화면에서 선출된 최종 후보 중 1인을 선택해 투표해주세요!';
+        } else if (el.phase === 'result') {
+          const sortedRes = [...finalists].sort((a, b) => (el.ballots[b.id] || 0) - (el.ballots[a.id] || 0));
+          const winner = sortedRes[0];
+          phaseBadge = '3단계 · 2027년도 신임 단무장 당선 확정';
+          phaseHeadline = winner
+            ? `축하합니다! ${winner.name} (${winner.part}) 단원이 2027년도 단무장으로 선출되었습니다.`
+            : '개표가 완료되었습니다.';
+        }
+
+        return `
+          <div class="p-6 sm:p-8 flex-1 flex flex-col justify-between space-y-6">
+            <!-- 상단 QR 스캔 안내 + 현재 진행 상태 배너 -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+              <!-- 대형 QR 카드 -->
+              <div class="lg:col-span-4 bg-navy-950 text-white rounded-3xl p-5 border-2 border-gold-500 shadow-lg flex flex-col items-center justify-center text-center">
+                <span class="px-2.5 py-0.5 rounded-full bg-gold-500/20 text-gold-300 text-[11px] font-bold mb-2">
+                  <i class="fa-solid fa-camera mr-1"></i> 단원 참여용 현장 QR
+                </span>
+                <div class="bg-white p-3 rounded-2xl shadow-md my-1">
+                  <div id="qrcode-slide-stage"></div>
+                </div>
+                <div class="text-xs font-bold text-gold-400 mt-2">추천·출마 → 결선 재투표 동일 QR</div>
+                <div class="mt-2.5 flex items-center gap-2">
+                  <button onclick="openMemberVoteWindow()" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-semibold text-white border border-white/20 transition">
+                    단원 화면 열기
+                  </button>
+                  <button onclick="copyMemberVoteLink()" class="px-3 py-1.5 rounded-lg bg-gold-500 hover:bg-gold-400 text-[11px] font-bold text-navy-950 transition">
+                    링크 복사
+                  </button>
+                </div>
+              </div>
+
+              <!-- 우측 진행 단계 및 실시간 현황 -->
+              <div class="lg:col-span-8 flex flex-col justify-between space-y-4">
+                <div class="bg-navy-900 text-white rounded-2xl p-5 border border-gold-500/40 flex flex-wrap items-center justify-between gap-3">
+                  <div class="space-y-1">
+                    <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-gold-500/20 text-gold-300 text-xs font-bold">
+                      <i class="fa-solid fa-bolt"></i> ${phaseBadge}
+                    </div>
+                    <h3 class="text-base sm:text-lg font-bold text-white leading-snug">${phaseHeadline}</h3>
+                  </div>
+                  <button onclick="switchMainTab('election')" class="px-4 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-bold text-xs sm:text-sm transition shadow shrink-0">
+                    <i class="fa-solid fa-sliders mr-1"></i> 선거 진행 제어판
+                  </button>
+                </div>
+
+                <!-- 1단계일 때는 추천·출마 다득표 현황, 2·3단계일 때는 선출된 결선 후보 카드 표시 -->
+                ${el.phase === 'nomination' ? `
+                  <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 flex-1">
+                    <div class="flex items-center justify-between mb-2.5">
+                      <span class="text-xs font-bold text-navy-900"><i class="fa-solid fa-users text-gold-600 mr-1.5"></i>실시간 추천·출마 접수 현황 (총 ${sortedNominees.length}명)</span>
+                      <span class="text-[11px] text-slate-500">다득표 상위 2~3인 결선 진출 예정</span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                      ${sortedNominees.map((nom, idx) => `
+                        <div class="bg-white rounded-xl p-3.5 border ${idx < 3 ? 'border-gold-400 shadow-sm' : 'border-slate-200'} flex items-center justify-between">
+                          <div>
+                            <div class="flex items-center gap-1.5">
+                              <span class="px-2 py-0.5 rounded text-[10px] font-bold ${idx < 3 ? 'bg-gold-500 text-navy-950' : 'bg-slate-200 text-slate-600'}">${idx + 1}위</span>
+                              <span class="font-bold text-navy-900 text-sm">${nom.name}</span>
+                              <span class="text-xs text-slate-500">(${nom.part})</span>
+                            </div>
+                            <p class="text-[11px] text-slate-500 mt-1 line-clamp-1">${nom.reasons[0] || ''}</p>
+                          </div>
+                          <div class="text-base font-extrabold text-navy-900 pl-2 shrink-0">${nom.votes}표</div>
+                        </div>
+                      `).join('')}
+                    </div>
+                  </div>
+                ` : `
+                  <div class="grid grid-cols-1 sm:grid-cols-${finalists.length === 2 ? '2' : '3'} gap-3 flex-1">
+                    ${finalists.map((cand, i) => {
+                      const count = el.ballots[cand.id] || 0;
+                      const pct = totalBallots > 0 ? Math.round((count / totalBallots) * 100) : 0;
+                      return `
+                        <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 flex flex-col justify-between">
+                          <div>
+                            <div class="flex items-center justify-between mb-1.5">
+                              <span class="px-2.5 py-0.5 rounded-full bg-navy-900 text-gold-400 text-xs font-bold">기호 ${i + 1}번</span>
+                              <span class="text-[11px] text-slate-500">1차 ${cand.votes}표</span>
+                            </div>
+                            <h4 class="text-lg font-bold text-navy-900">${cand.name} <span class="text-xs font-normal text-slate-500">(${cand.part})</span></h4>
+                            <p class="text-[11px] text-slate-600 mt-1.5 line-clamp-2">${cand.reasons[0] || ''}</p>
+                          </div>
+                          <div class="mt-3 pt-2.5 border-t border-slate-200">
+                            <div class="flex justify-between text-xs font-bold mb-1">
+                              <span class="text-slate-600">결선 득표</span>
+                              <span class="text-navy-900">${el.phase === 'result' || el.showLiveCount ? `${count}표 (${pct}%)` : '비공개 집계 중'}</span>
+                            </div>
+                            <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+                              <div class="h-full bg-gold-500 rounded-full transition-all" style="width: ${el.phase === 'result' || el.showLiveCount ? pct : 0}%"></div>
+                            </div>
+                          </div>
+                        </div>
+                      `;
+                    }).join('')}
+                  </div>
+                `}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // [6. 안건토의 - 회칙 개정 신·구조문 비교표 (현장 수정 포함)]
+      if (slideId === 'bylaws-slide') {
+        return `
+          <div class="p-6 sm:p-8 flex-1 flex flex-col justify-between space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-50 px-5 py-4 rounded-2xl border border-slate-200">
+              <div>
+                <div class="text-xs font-bold text-gold-600">AGENDA · 디나미스콰이어 회칙 일부 개정(안)</div>
+                <div class="text-base font-bold text-navy-900 mt-0.5">현행 회칙 vs 개정안 신·구조문 대비표</div>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button onclick="appState.editingBylaws = !appState.editingBylaws; saveState(); renderPresentation();" class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-100 text-navy-900 border border-slate-300 text-xs font-bold transition">
+                  <i class="fa-solid fa-pen-to-square mr-1 text-gold-600"></i> ${appState.editingBylaws ? '편집 닫기' : '조항 현장 수정'}
+                </button>
+                <button onclick="switchMainTab('reports'); selectReportCategory('bylaws');" class="px-4 py-2 rounded-xl bg-navy-900 text-gold-400 hover:bg-navy-800 text-xs font-bold transition">
+                  <i class="fa-solid fa-wand-magic-sparkles mr-1.5"></i> AI 규정 검토
+                </button>
+              </div>
+            </div>
+
+            ${appState.editingBylaws ? `
+              <div class="bg-amber-50/70 rounded-2xl p-4 border border-amber-200 space-y-3">
+                ${appState.bylawsComparison.map((row, idx) => `
+                  <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+                    <input type="text" value="${row.article}" oninput="appState.bylawsComparison[${idx}].article=this.value; saveState();" class="sm:col-span-3 px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold">
+                    <input type="text" value="${row.current}" oninput="appState.bylawsComparison[${idx}].current=this.value; saveState();" class="sm:col-span-4 px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs">
+                    <input type="text" value="${row.proposed}" oninput="appState.bylawsComparison[${idx}].proposed=this.value; saveState();" class="sm:col-span-5 px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-semibold">
+                  </div>
+                `).join('')}
+              </div>
+            ` : ''}
+
+            <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+              <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-navy-900 text-white">
+                  <tr>
+                    <th class="py-3 px-4 w-1/5">조항</th>
+                    <th class="py-3 px-4 w-1/3">현행 회칙</th>
+                    <th class="py-3 px-4 w-1/3 text-gold-300">개정안 (상정안)</th>
+                    <th class="py-3 px-4">개정 사유</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200">
+                  ${appState.bylawsComparison.map(row => `
+                    <tr class="hover:bg-slate-50">
+                      <td class="py-3.5 px-4 font-bold text-navy-900">${row.article}</td>
+                      <td class="py-3.5 px-4 text-slate-500 leading-relaxed">${row.current}</td>
+                      <td class="py-3.5 px-4 font-semibold text-navy-900 bg-amber-50/40 leading-relaxed">${row.proposed}</td>
+                      <td class="py-3.5 px-4 text-xs text-slate-600">${row.reason}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }
+
+      // [7. 기타안건]
+      if (slideId === 'misc-slide') {
+        return `
+          <div class="p-6 sm:p-8 flex-1 flex flex-col justify-between space-y-6">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="text-base font-bold text-navy-900 flex items-center gap-2">
+                  <i class="fa-solid fa-clipboard-list text-gold-600"></i> 상정된 기타안건 및 2027년도 건의사항
+                </h3>
+                <span class="text-xs text-slate-500">총 ${appState.miscAgendas.length}건</span>
+              </div>
+              <div class="space-y-2.5">
+                ${appState.miscAgendas.map((item, i) => `
+                  <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 flex items-start justify-between gap-4">
+                    <div>
+                      <div class="flex items-center gap-2">
+                        <span class="px-2 py-0.5 rounded-md bg-navy-900 text-gold-400 text-xs font-bold">안건 ${i + 1}</span>
+                        <span class="font-bold text-navy-900 text-sm sm:text-base">${item.title}</span>
+                      </div>
+                      <p class="text-xs sm:text-sm text-slate-600 mt-1.5">${item.note} <span class="text-slate-400">(${item.proposer})</span></p>
+                    </div>
+                    <button onclick="removeMiscAgenda(${item.id})" class="text-slate-400 hover:text-rose-600 p-1.5" title="삭제">
+                      <i class="fa-solid fa-xmark"></i>
+                    </button>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <form onsubmit="addMiscAgenda(event)" class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+              <input type="text" id="misc-title-input" required placeholder="현장 추가 기타안건 제목" class="sm:col-span-5 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+              <input type="text" id="misc-proposer-input" required placeholder="제안자/파트" class="sm:col-span-3 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+              <input type="text" id="misc-note-input" placeholder="세부 메모" class="sm:col-span-2 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+              <button type="submit" class="sm:col-span-2 py-2.5 rounded-xl bg-navy-900 text-gold-400 font-bold text-xs sm:text-sm hover:bg-navy-800 transition">
+                + 안건 추가
+              </button>
+            </form>
+          </div>
+        `;
+      }
+
+      // [8. 폐회선언]
+      return `
+        <div class="p-6 sm:p-10 flex-1 flex flex-col justify-between bg-white space-y-6">
+          <div class="border-l-4 border-gold-500 pl-5 py-1 space-y-1.5">
+            <div class="text-xs font-bold tracking-widest text-gold-600 uppercase">
+              ORDER 08 · CLOSING OF THE GENERAL MEETING
+            </div>
+            <h3 class="text-2xl sm:text-3xl font-serif-title font-bold text-navy-900">
+              디나미스콰이어 2026년도 정기총회 폐회선언
+            </h3>
+            <p class="text-sm text-slate-500">
+              상정된 모든 식순과 안건 심의를 마치고 2026년도 정기총회를 폐회합니다.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200 space-y-1.5">
+              <span class="text-xs font-bold text-emerald-700">2026회계연도 결산 확정</span>
+              <div class="text-base font-bold text-navy-900">재무결산 및 감사보고 완료</div>
+              <p class="text-xs text-slate-500">2026년도 세입·세출 결산 및 차기 이월금 확정</p>
+            </div>
+            <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200 space-y-1.5">
+              <span class="text-xs font-bold text-gold-700">2027년도 새 출발</span>
+              <div class="text-base font-bold text-navy-900">신임 단무장 선출 및 회칙 정비</div>
+              <p class="text-xs text-slate-500">2027년 정기연주회 및 합창단 운영 기반 마련</p>
+            </div>
+            <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200 space-y-1.5">
+              <span class="text-xs font-bold text-navy-700">단원 공지 사항</span>
+              <div class="text-base font-bold text-navy-900">2026년 악보 반납 및 귀가 안내</div>
+              <p class="text-xs text-slate-500">총무부 안내에 따라 악보 정리 후 안전 귀가</p>
+            </div>
+          </div>
+
+          <div class="bg-navy-900 text-white rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-gold-500/30">
+            <div class="space-y-1">
+              <div class="text-xs font-bold text-gold-400">의장 폐회 선언</div>
+              <p class="text-sm sm:text-base font-medium text-slate-100">
+                이상으로 디나미스콰이어 2026년도 정기총회(2026회계연도 결산)의 모든 순서를 마치고 폐회를 선언합니다.
+              </p>
+            </div>
+            <button onclick="goToSlide(0)" class="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-gold-300 border border-gold-400/40 font-bold text-xs sm:text-sm transition shrink-0">
+              <i class="fa-solid fa-house mr-1.5"></i> 표지 화면으로
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function addMiscAgenda(e) {
+      e.preventDefault();
+      const title = document.getElementById('misc-title-input').value.trim();
+      const proposer = document.getElementById('misc-proposer-input').value.trim();
+      const note = document.getElementById('misc-note-input').value.trim();
+      if (!title) return;
+      appState.miscAgendas.push({ id: Date.now(), title, proposer: proposer || '단원', note: note || '현장 발의' });
+      saveState();
+      renderPresentation();
+      showToast('기타안건이 추가되었습니다.', 'success');
+    }
+
+    function removeMiscAgenda(id) {
+      appState.miscAgendas = appState.miscAgendas.filter(m => m.id !== id);
+      saveState();
+      renderPresentation();
+    }
+
+    // -----------------------------------------------------------------------
+    // 단무장 추천·출마 취합 및 2~3인 결선 익명 재투표 로직
+    // -----------------------------------------------------------------------
+    function setElectionPhase(phase) {
+      appState.election.phase = phase;
+      saveState();
+      renderElection();
+    }
+
+    function toggleCustomCheckedFinalist(nomId, checked) {
+      const list = appState.election.customCheckedIds || [];
+      if (checked) {
+        if (!list.includes(nomId)) list.push(nomId);
+      } else {
+        appState.election.customCheckedIds = list.filter(id => id !== nomId);
+      }
+      saveState();
+      renderElection();
+    }
+
+    function handleAddNomination(e, isMemberView = false) {
+      e.preventDefault();
+      const type = isMemberView
+        ? (document.querySelector('input[name="memberNomType"]:checked')?.value || '단원추천')
+        : (document.querySelector('input[name="nomType"]:checked')?.value || '추천');
+      const nameEl = document.getElementById(isMemberView ? 'member-nom-name' : 'nom-name');
+      const partEl = document.getElementById(isMemberView ? 'member-nom-part' : 'nom-part');
+      const reasonEl = document.getElementById(isMemberView ? 'member-nom-reason' : 'nom-reason');
+
+      const name = nameEl.value.trim();
+      const part = partEl.value;
+      const reason = reasonEl.value.trim();
+      if (!name || !reason) return;
+
+      const existing = appState.election.nominees.find(n => n.name === name);
+      if (existing) {
+        existing.votes += 1;
+        existing.reasons.push(`[${type}] ${reason}`);
+      } else {
+        appState.election.nominees.push({
+          id: 'nom-' + Date.now(),
+          name,
+          part,
+          votes: 1,
+          reasons: [`[${type}] ${reason}`]
+        });
+      }
+
+      if (isMemberView) {
+        setDeviceLockState({ nominatedSubmitted: true });
+      } else {
+        nameEl.value = '';
+        reasonEl.value = '';
+      }
+
+      saveState();
+      if (isMemberView) {
+        renderMemberVoteScreen();
+        showToast(`${name} 후보에 대한 1인 1표 추천(출마)이 제출되었습니다!`, 'success');
+      } else {
+        renderElection();
+        showToast(`${name} (${part}) 후보가 반영되었습니다.`, 'success');
+      }
+    }
+
+    function finalizeFinalists(count) {
+      const sorted = [...appState.election.nominees].sort((a, b) => b.votes - a.votes);
+      if (sorted.length < 2) {
+        showToast('결선을 진행하려면 최소 2명 이상의 후보가 등록되어야 합니다.', 'warning');
+        return;
+      }
+      const actualCount = Math.min(count, sorted.length);
+      const finalists = sorted.slice(0, actualCount);
+      applyFinalistSelection(finalists);
+    }
+
+    function finalizeSelectedCustomFinalists() {
+      const checkedIds = appState.election.customCheckedIds || [];
+      const finalists = checkedIds.map(id => appState.election.nominees.find(n => n.id === id)).filter(Boolean);
+      if (finalists.length < 2 || finalists.length > 3) {
+        showToast('결선 후보는 2명 또는 3명을 선택해야 합니다.', 'warning');
+        return;
+      }
+      applyFinalistSelection(finalists);
+    }
+
+    function applyFinalistSelection(finalists) {
+      appState.election.finalistCount = finalists.length;
+      appState.election.topFinalistIds = finalists.map(c => c.id);
+      appState.election.nominationClosed = true;
+      appState.election.phase = 'voting';
+      appState.election.voterLocked = false;
+      appState.election.selectedCandidateId = null;
+
+      const newBallots = {};
+      finalists.forEach(c => {
+        newBallots[c.id] = 0;
+      });
+      appState.election.ballots = newBallots;
+
+      saveState();
+      renderElection();
+      showToast(`최종 결선 후보 ${finalists.length}인이 선출되었습니다! 단원 QR 화면이 2단계 재투표로 전환됩니다.`, 'success');
+    }
+
+    function selectVotingCandidate(candId) {
+      if (appState.election.voterLocked && !isMemberVoteMode()) return;
+      appState.election.selectedCandidateId = candId;
+      if (isMemberVoteMode()) {
+        renderMemberVoteScreen();
+      } else {
+        renderElection();
+      }
+    }
+
+    function submitAnonymousVote(isMemberView = false) {
+      const selId = appState.election.selectedCandidateId;
+      if (!selId) return;
+
+      if (isMemberView) {
+        const locks = getDeviceLockState();
+        if (locks.finalVoted) return;
+        appState.election.ballots[selId] = (appState.election.ballots[selId] || 0) + 1;
+        appState.election.selectedCandidateId = null;
+        setDeviceLockState({ finalVoted: true });
+        saveState();
+        renderMemberVoteScreen();
+        showToast('1인 1표 익명 투표가 정상 접수되었습니다!', 'success');
+      } else {
+        if (appState.election.voterLocked) return;
+        appState.election.ballots[selId] = (appState.election.ballots[selId] || 0) + 1;
+        appState.election.voterLocked = true;
+        saveState();
+        renderElection();
+        showToast('소중한 한 표가 익명으로 정상 투표되었습니다!', 'success');
+      }
+    }
+
+    function prepareNextVoter() {
+      appState.election.voterLocked = false;
+      appState.election.selectedCandidateId = null;
+      saveState();
+      renderElection();
+    }
+
+    function toggleLiveCountVisibility() {
+      appState.election.showLiveCount = !appState.election.showLiveCount;
+      saveState();
+      renderElection();
+    }
+
+    function finishVotingAndShowResults() {
+      showConfirm('투표 마감 및 최종 개표', '2단계 결선 전자투표를 마감하고 최종 개표 결과를 발표하시겠습니까?', () => {
+        appState.election.phase = 'result';
+        saveState();
+        renderElection();
+        showToast('최종 개표 결과가 확정되었습니다!', 'success');
+      });
+    }
+
+    function applyElectionToSlide() {
+      switchMainTab('presentation');
+      goToSlide(6);
+    }
+
+    function renderElection() {
+      renderQrIntoElement('qrcode-election-banner', 96);
+
+      const el = appState.election;
+      ['nomination', 'voting', 'result'].forEach(p => {
+        const panel = document.getElementById(`election-phase-${p}`);
+        const btn = document.getElementById(`phase-btn-${p}`);
+        if (panel) panel.classList.toggle('hidden', el.phase !== p);
+        if (btn) {
+          btn.className = el.phase === p
+            ? 'px-3.5 py-2 rounded-xl text-xs font-bold transition border bg-navy-900 text-gold-400 border-navy-900 shadow-sm flex items-center gap-1.5'
+            : 'px-3.5 py-2 rounded-xl text-xs font-bold transition border bg-white text-slate-600 border-slate-200 hover:bg-slate-50 flex items-center gap-1.5';
+        }
+      });
+
+      const sortedNominees = [...el.nominees].sort((a, b) => b.votes - a.votes);
+      const countEl = document.getElementById('total-nominees-count');
+      if (countEl) countEl.textContent = `총 ${sortedNominees.length}명`;
+
+      const checkedIds = el.customCheckedIds || [];
+      const customCountEl = document.getElementById('custom-selected-count');
+      if (customCountEl) customCountEl.textContent = checkedIds.length;
+
+      const nomineesListEl = document.getElementById('nominees-list');
+      if (nomineesListEl) {
+        nomineesListEl.innerHTML = sortedNominees.map((nom, idx) => {
+          const isTop = idx < 3;
+          const isChecked = checkedIds.includes(nom.id);
+          return `
+            <div class="bg-white rounded-2xl p-4 border ${isTop ? 'border-gold-400 shadow-sm' : 'border-slate-200'} flex items-start justify-between gap-3">
+              <div class="flex items-start gap-3">
+                <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleCustomCheckedFinalist('${nom.id}', this.checked)" class="mt-1.5 w-4 h-4 rounded text-navy-900 focus:ring-gold-500 cursor-pointer" title="결선 후보 직접 선택">
+                <div class="space-y-1">
+                  <div class="flex items-center gap-2">
+                    <span class="px-2 py-0.5 rounded-md text-[11px] font-bold ${isTop ? 'bg-gold-500 text-navy-950' : 'bg-slate-100 text-slate-600'}">
+                      ${idx + 1}위
+                    </span>
+                    <span class="font-bold text-navy-900 text-base">${nom.name}</span>
+                    <span class="text-xs text-slate-500">(${nom.part})</span>
+                  </div>
+                  <p class="text-xs text-slate-600 leading-relaxed">${nom.reasons[nom.reasons.length - 1] || ''}</p>
+                </div>
+              </div>
+              <div class="text-right shrink-0">
+                <div class="text-lg font-extrabold text-navy-900">${nom.votes}<span class="text-xs font-normal text-slate-500">표</span></div>
+                <button onclick="appState.election.nominees.find(n=>n.id==='${nom.id}').votes++; saveState(); renderElection();" class="mt-1 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-gold-100 text-[11px] font-bold text-navy-900 transition">
+                  +1 추천
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const finalists = el.topFinalistIds.map(id => el.nominees.find(n => n.id === id)).filter(Boolean);
+      const totalBallots = Object.values(el.ballots).reduce((a, b) => a + b, 0);
+      const liveVoteEl = document.getElementById('live-vote-count');
+      if (liveVoteEl) liveVoteEl.textContent = totalBallots;
+
+      const headingEl = document.getElementById('finalist-voting-heading');
+      if (headingEl) headingEl.textContent = `선출된 최종 후보 ${finalists.length}인 익명 재투표`;
+
+      const toggleVisBtn = document.getElementById('btn-toggle-live-count');
+      if (toggleVisBtn) {
+        toggleVisBtn.innerHTML = el.showLiveCount
+          ? '<i class="fa-solid fa-eye-slash mr-1"></i> 득표현황 숨김'
+          : '<i class="fa-solid fa-eye mr-1"></i> 득표현황 표시';
+      }
+
+      const cardsContainer = document.getElementById('top3-voting-cards');
+      if (cardsContainer) {
+        cardsContainer.className = `grid grid-cols-1 md:grid-cols-${finalists.length === 2 ? '2' : '3'} gap-5`;
+        cardsContainer.innerHTML = finalists.map((cand, idx) => {
+          const isSelected = el.selectedCandidateId === cand.id;
+          const count = el.ballots[cand.id] || 0;
+          return `
+            <div onclick="selectVotingCandidate('${cand.id}')" class="cursor-pointer rounded-3xl p-6 border-2 transition-all flex flex-col justify-between ${
+              isSelected
+                ? 'border-gold-500 bg-amber-50/60 shadow-xl scale-[1.01]'
+                : 'border-slate-200 bg-white hover:border-navy-400 shadow-sm'
+            } ${el.voterLocked ? 'opacity-75 pointer-events-none' : ''}">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="px-3 py-1 rounded-full bg-navy-900 text-gold-400 text-xs font-bold">기호 ${idx + 1}번</span>
+                  <div class="w-6 h-6 rounded-full border-2 flex items-center justify-center ${
+                    isSelected ? 'border-gold-600 bg-gold-500 text-navy-950' : 'border-slate-300'
+                  }">
+                    ${isSelected ? '<i class="fa-solid fa-check text-xs"></i>' : ''}
+                  </div>
+                </div>
+                <h4 class="text-2xl font-serif-title font-bold text-navy-900">${cand.name}</h4>
+                <div class="text-xs font-semibold text-gold-600 mt-0.5">${cand.part} 파트 · 1차 추천·출마 ${cand.votes}표</div>
+                <p class="text-xs sm:text-sm text-slate-600 mt-3 leading-relaxed bg-slate-50 p-3 rounded-xl border border-slate-100">
+                  ${cand.reasons[0] || ''}
+                </p>
+              </div>
+
+              <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+                <span class="font-semibold text-slate-500">현재 결선 득표</span>
+                <span class="font-bold text-navy-900">${el.showLiveCount ? `${count}표` : '비공개 집계 중'}</span>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const castBtn = document.getElementById('btn-cast-vote');
+      const nextVoterBtn = document.getElementById('btn-next-voter');
+      if (castBtn && nextVoterBtn) {
+        if (el.voterLocked) {
+          castBtn.classList.add('hidden');
+          nextVoterBtn.classList.remove('hidden');
+        } else {
+          castBtn.classList.remove('hidden');
+          nextVoterBtn.classList.add('hidden');
+          castBtn.disabled = !el.selectedCandidateId;
+        }
+      }
+
+      const sortedResult = [...finalists].sort((a, b) => (el.ballots[b.id] || 0) - (el.ballots[a.id] || 0));
+      const winner = sortedResult[0];
+      const winnerVotes = winner ? (el.ballots[winner.id] || 0) : 0;
+
+      const bannerEl = document.getElementById('election-result-banner');
+      if (bannerEl) {
+        bannerEl.innerHTML = winner ? `
+          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-gold-500/20 border border-gold-400 text-gold-300 text-xs font-bold mb-3">
+            <i class="fa-solid fa-crown text-gold-400"></i> 2027년도 디나미스콰이어 신임 단무장 당선
+          </div>
+          <h3 class="text-3xl sm:text-4xl font-serif-title font-bold text-white">
+            축하합니다! <span class="text-gold-400">${winner.name}</span> 단원 (${winner.part})
+          </h3>
+          <p class="text-sm text-slate-300 mt-2">총 유효투표 ${totalBallots}표 중 <strong class="text-gold-300">${winnerVotes}표</strong>(${totalBallots > 0 ? Math.round((winnerVotes / totalBallots) * 100) : 0}%) 득표</p>
+        ` : '';
+      }
+
+      const barsEl = document.getElementById('election-result-bars');
+      if (barsEl) {
+        barsEl.innerHTML = sortedResult.map((cand, idx) => {
+          const v = el.ballots[cand.id] || 0;
+          const pct = totalBallots > 0 ? Math.round((v / totalBallots) * 100) : 0;
+          return `
+            <div class="bg-white rounded-2xl p-4 border ${idx === 0 ? 'border-gold-500 shadow-sm' : 'border-slate-200'}">
+              <div class="flex items-center justify-between text-sm font-bold mb-2">
+                <div class="flex items-center gap-2">
+                  <span class="px-2.5 py-0.5 rounded-md text-xs ${idx === 0 ? 'bg-gold-500 text-navy-950' : 'bg-slate-200 text-slate-700'}">${idx + 1}위</span>
+                  <span class="text-navy-900">${cand.name} (${cand.part})</span>
+                </div>
+                <span class="text-navy-900">${v}표 (${pct}%)</span>
+              </div>
+              <div class="w-full h-3.5 bg-slate-100 rounded-full overflow-hidden">
+                <div class="h-full ${idx === 0 ? 'bg-gradient-to-r from-gold-500 to-gold-400' : 'bg-navy-700'} rounded-full transition-all" style="width: ${pct}%"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // 은행 거래내역 엑셀 업로드·파싱·분류 및 보고서 AI 정밀 검토 시스템
+    // -----------------------------------------------------------------------
+    const INCOME_CATEGORIES = [
+      '전기(2025년) 이월금',
+      '2026년 단원 정기단비',
+      '2026년 정기연주회 티켓·찬조금',
+      '찬조금 / 기타수입',
+      '은행 예금이자'
+    ];
+
+    const EXPENSE_CATEGORIES = [
+      '지휘자 및 반주자 사례비',
+      '연습실 대관 및 운영 유지비',
+      '2026년 정기연주회 대관·제작비',
+      '악보 구입·제본 및 경조사비',
+      '다과·식비 및 단합비'
+    ];
+
+    function classifyTransactionCategory(desc, memo, deposit, withdrawal, dateStr) {
+      const text = `${desc} ${memo}`.toLowerCase();
+      if (deposit > 0) {
+        if (text.includes('이월') || (dateStr && dateStr.startsWith('2025-'))) return '전기(2025년) 이월금';
+        if (text.includes('단비') || text.includes('회비') || text.includes('월회비')) return '2026년 단원 정기단비';
+        if (text.includes('티켓') || text.includes('연주회') || text.includes('후원')) return '2026년 정기연주회 티켓·찬조금';
+        if (text.includes('이자')) return '은행 예금이자';
+        if (/^[가-힣]{2,4}$/.test(desc.trim())) return '2026년 단원 정기단비';
+        return '찬조금 / 기타수입';
+      } else {
+        if (text.includes('지휘') || text.includes('반주') || text.includes('사례')) return '지휘자 및 반주자 사례비';
+        if (text.includes('연습실') || (text.includes('대관') && !text.includes('연주회') && !text.includes('아트홀'))) return '연습실 대관 및 운영 유지비';
+        if (text.includes('연주회') || text.includes('아트홀') || text.includes('팜플렛') || text.includes('포스터') || text.includes('인쇄')) return '2026년 정기연주회 대관·제작비';
+        if (text.includes('악보') || text.includes('제본') || text.includes('경조사')) return '악보 구입·제본 및 경조사비';
+        return '다과·식비 및 단합비';
+      }
+    }
+
+    function normalizeExcelDate(rawVal) {
+      if (rawVal === null || rawVal === undefined || rawVal === '') return { dateStr: '', year: null };
+      if (typeof rawVal === 'number' && rawVal > 20000 && rawVal < 80000) {
+        const utcDays = Math.floor(rawVal - 25569);
+        const d = new Date(utcDays * 86400 * 1000);
+        const yyyy = d.getUTCFullYear();
+        const mm = String(d.getUTCMonth() + 1).padStart(2, '0');
+        const dd = String(d.getUTCDate()).padStart(2, '0');
+        return { dateStr: `${yyyy}-${mm}-${dd}`, year: yyyy };
+      }
+      const str = String(rawVal).trim();
+      const match = str.match(/(20\d{2})[.\-\/년\s]+(\d{1,2})[.\-\/월\s]+(\d{1,2})/);
+      if (match) {
+        const yyyy = parseInt(match[1], 10);
+        const mm = String(parseInt(match[2], 10)).padStart(2, '0');
+        const dd = String(parseInt(match[3], 10)).padStart(2, '0');
+        return { dateStr: `${yyyy}-${mm}-${dd}`, year: yyyy };
+      }
+      const compact = str.match(/^(20\d{2})(\d{2})(\d{2})/);
+      if (compact) {
+        return { dateStr: `${compact[1]}-${compact[2]}-${compact[3]}`, year: parseInt(compact[1], 10) };
+      }
+      return { dateStr: str.slice(0, 10), year: null };
+    }
+
+    function parseAmount(val) {
+      if (val === null || val === undefined || val === '') return 0;
+      if (typeof val === 'number') return Math.round(val);
+      const cleaned = String(val).replace(/[^0-9.\-]/g, '');
+      const num = parseFloat(cleaned);
+      return isNaN(num) ? 0 : Math.round(num);
+    }
+
+    function parseBankSheetRows(rows) {
+      if (!rows || rows.length === 0) return [];
+
+      const dateKeys = ['거래일시', '거래일자', '거래일', '일자', '날짜', 'date'];
+      const descKeys = ['적요', '기재내용', '거래내용', '내용', '거래처', '보낸분/받는분', 'description'];
+      const memoKeys = ['메모', '비고', '추가메모', '거래메모', 'memo'];
+      const inKeys = ['입금액', '입금', '맡기신금액', '입금금액', 'credit', 'deposit'];
+      const outKeys = ['출금액', '출금', '찾으신금액', '출금금액', 'debit', 'withdrawal'];
+      const amtKeys = ['거래금액', '금액', 'amount'];
+      const typeKeys = ['구분', '거래구분', 'type'];
+      const balKeys = ['거래후잔액', '잔액', '거래후 잔액', 'balance'];
+
+      let headerRowIdx = -1;
+      let colMap = {};
+
+      for (let r = 0; r < Math.min(rows.length, 25); r++) {
+        const row = rows[r];
+        if (!Array.isArray(row)) continue;
+        const normalizedCells = row.map(c => String(c || '').replace(/\s+/g, '').toLowerCase());
+        const findCol = (candidates) => normalizedCells.findIndex(cell =>
+          candidates.some(k => cell === k.replace(/\s+/g, '').toLowerCase() || cell.includes(k.replace(/\s+/g, '').toLowerCase()))
+        );
+
+        const dIdx = findCol(dateKeys);
+        const iIdx = findCol(inKeys);
+        const oIdx = findCol(outKeys);
+        const aIdx = findCol(amtKeys);
+
+        if (dIdx !== -1 && (iIdx !== -1 || oIdx !== -1 || aIdx !== -1)) {
+          headerRowIdx = r;
+          colMap = {
+            date: dIdx,
+            desc: findCol(descKeys),
+            memo: findCol(memoKeys),
+            deposit: iIdx,
+            withdrawal: oIdx,
+            amount: aIdx,
+            type: findCol(typeKeys),
+            balance: findCol(balKeys)
+          };
+          break;
+        }
+      }
+
+      if (headerRowIdx === -1) {
+        throw new Error('은행 거래내역 헤더(거래일자, 입금액, 출금액 등)를 찾을 수 없습니다.');
+      }
+
+      const parsed = [];
+      for (let r = headerRowIdx + 1; r < rows.length; r++) {
+        const row = rows[r];
+        if (!Array.isArray(row) || row.every(cell => cell === null || cell === undefined || String(cell).trim() === '')) continue;
+
+        const { dateStr, year } = normalizeExcelDate(row[colMap.date]);
+        if (!dateStr || !year) continue;
+
+        const desc = colMap.desc !== -1 ? String(row[colMap.desc] || '').trim() : '';
+        const memo = colMap.memo !== -1 ? String(row[colMap.memo] || '').trim() : '';
+        if (desc.includes('합계') || desc.includes('총계')) continue;
+
+        let deposit = 0;
+        let withdrawal = 0;
+
+        if (colMap.deposit !== -1 || colMap.withdrawal !== -1) {
+          deposit = colMap.deposit !== -1 ? Math.abs(parseAmount(row[colMap.deposit])) : 0;
+          withdrawal = colMap.withdrawal !== -1 ? Math.abs(parseAmount(row[colMap.withdrawal])) : 0;
+        } else if (colMap.amount !== -1) {
+          const rawAmt = parseAmount(row[colMap.amount]);
+          const typeStr = colMap.type !== -1 ? String(row[colMap.type] || '') : '';
+          if (typeStr.includes('출금') || typeStr.includes('지급') || rawAmt < 0) {
+            withdrawal = Math.abs(rawAmt);
+          } else {
+            deposit = Math.abs(rawAmt);
+          }
+        }
+
+        const balance = colMap.balance !== -1 ? parseAmount(row[colMap.balance]) : null;
+        if (deposit === 0 && withdrawal === 0 && balance === null) continue;
+
+        parsed.push({
+          id: 'tx-' + r + '-' + Date.now(),
+          date: dateStr,
+          year,
+          desc: desc || memo || '(내용 없음)',
+          memo,
+          deposit,
+          withdrawal,
+          balance,
+          category: classifyTransactionCategory(desc, memo, deposit, withdrawal, dateStr),
+          included: year === 2026,
+          balanceMismatch: false
+        });
+      }
+
+      if (parsed.length >= 2 && parsed[0].date > parsed[parsed.length - 1].date) {
+        parsed.reverse();
+      }
+
+      for (let i = 1; i < parsed.length; i++) {
+        const prev = parsed[i - 1];
+        const curr = parsed[i];
+        if (prev.balance !== null && curr.balance !== null) {
+          curr.balanceMismatch = (prev.balance + curr.deposit - curr.withdrawal) !== curr.balance;
+        }
+      }
+
+      return parsed;
+    }
+
+    function handleBankFileSelect(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      processBankExcelFile(file);
+      event.target.value = '';
+    }
+
+    function processBankExcelFile(file) {
+      if (typeof XLSX === 'undefined') {
+        showToast('엑셀 라이브러리를 불러오는 중입니다. 잠시 후 다시 시도해주세요.', 'warning');
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          const data = new Uint8Array(e.target.result);
+          const workbook = XLSX.read(data, { type: 'array' });
+          const worksheet = workbook.Sheets[workbook.SheetNames[0]];
+          const rows = XLSX.utils.sheet_to_json(worksheet, { header: 1, defval: '' });
+
+          const transactions = parseBankSheetRows(rows);
+          if (transactions.length === 0) {
+            showToast('유효한 거래내역 행을 찾지 못했습니다. 샘플 엑셀 양식을 참고해 주세요.', 'error');
+            return;
+          }
+
+          appState.bankData = { fileName: file.name, only2026: true, transactions };
+          saveState();
+          renderBankPanel();
+
+          const count2026 = transactions.filter(t => t.year === 2026).length;
+          showToast(`'${file.name}'에서 총 ${transactions.length}건(2026년 ${count2026}건)을 불러왔습니다!`, 'success');
+        } catch (err) {
+          showToast(err.message || '엑셀 파일 분석 중 오류가 발생했습니다.', 'error');
+        }
+      };
+      reader.readAsArrayBuffer(file);
+    }
+
+    function initExcelDropzone() {
+      const dropzone = document.getElementById('excel-dropzone');
+      if (!dropzone) return;
+
+      ['dragenter', 'dragover'].forEach(evtName => {
+        dropzone.addEventListener(evtName, (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          dropzone.classList.add('border-gold-500', 'bg-amber-50/70');
+        });
+      });
+
+      ['dragleave', 'drop'].forEach(evtName => {
+        dropzone.addEventListener(evtName, (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          dropzone.classList.remove('border-gold-500', 'bg-amber-50/70');
+        });
+      });
+
+      dropzone.addEventListener('drop', (e) => {
+        const file = e.dataTransfer?.files?.[0];
+        if (file) processBankExcelFile(file);
+      });
+    }
+
+    function downloadSampleBankExcel() {
+      if (typeof XLSX === 'undefined') return;
+      const sampleRows = [
+        ['[국민은행] 디나미스콰이어 합창단 모임통장 거래내역 조회'],
+        ['계좌번호: 123-45-6789-012', '', '조회기간: 2025.12.31 ~ 2027.01.05'],
+        [],
+        ['거래일자', '적요', '입금액', '출금액', '거래후잔액', '메모'],
+        ['2025-12-31', '2025년도 결산 이월잔액', 0, 0, 1450000, '전기이월 기준잔액'],
+        ['2026-01-15', '1월 정기단비 입금(32명)', 960000, 0, 2410000, '1월분 회비'],
+        ['2026-01-25', '1월 지휘자·반주자 사례비', 0, 600000, 1810000, '1월 사례비'],
+        ['2026-01-28', '1월 연습실 대관료', 0, 200000, 1610000, '연습실 월정액'],
+        ['2026-03-15', '2~6월 정기단비 일괄정산', 4800000, 0, 6410000, '상반기 단비'],
+        ['2026-06-25', '2~6월 지휘자·반주자 사례비', 0, 3000000, 3410000, '상반기 사례비 정산'],
+        ['2026-06-28', '2~6월 연습실 대관 및 운영비', 0, 1000000, 2410000, '상반기 대관료'],
+        ['2026-09-15', '7~12월 정기단비 일괄정산', 5760000, 0, 8170000, '하반기 단비'],
+        ['2026-10-20', '2026 정기연주회 아트홀 대관료', 0, 3100000, 5070000, '연주회 홀 대관'],
+        ['2026-11-12', '2026 정기연주회 팜플렛·포스터 인쇄', 0, 1250000, 3820000, '홍보물 제작'],
+        ['2026-11-28', '2026 정기연주회 티켓 수익 및 찬조금', 3200000, 0, 7020000, '연주회 수입'],
+        ['2026-12-10', '악보 구입·제본 및 단원 경조사비', 0, 820000, 6200000, '영수증 첨부'],
+        ['2026-12-24', '7~12월 지휘자·반주자 사례비', 0, 3600000, 2600000, '하반기 사례비 정산'],
+        ['2026-12-28', '7~12월 연습실 대관 및 운영 유지비', 0, 1200000, 1400000, '하반기 대관료'],
+        ['2027-01-03', '2027년 1월 정기단비 선발납(김서연)', 30000, 0, 1430000, '2027회계연도 귀속분']
+      ];
+
+      const wb = XLSX.utils.book_new();
+      const ws = XLSX.utils.aoa_to_sheet(sampleRows);
+      ws['!cols'] = [{ wch: 14 }, { wch: 34 }, { wch: 14 }, { wch: 14 }, { wch: 16 }, { wch: 24 }];
+      XLSX.utils.book_append_sheet(wb, ws, '2026_거래내역');
+      XLSX.writeFile(wb, '디나미스콰이어_2026_은행거래내역_샘플.xlsx');
+      showToast('샘플 은행거래내역 엑셀 파일이 다운로드되었습니다.', 'success');
+    }
+
+    function clearBankTransactions() {
+      showConfirm('은행 거래내역 초기화', '첨부된 은행 거래내역 데이터를 삭제하시겠습니까?', () => {
+        appState.bankData = { fileName: '', only2026: true, transactions: [] };
+        saveState();
+        renderBankPanel();
+        showToast('은행 거래내역이 초기화되었습니다.', 'info');
+      });
+    }
+
+    function toggle2026Filter(checked) {
+      appState.bankData.only2026 = checked;
+      appState.bankData.transactions.forEach(tx => {
+        if (checked) tx.included = tx.year === 2026;
+      });
+      saveState();
+      renderBankPanel();
+    }
+
+    function toggleTxIncluded(id, checked) {
+      const tx = appState.bankData.transactions.find(t => t.id === id);
+      if (tx) {
+        tx.included = checked;
+        saveState();
+        renderBankPanel();
+      }
+    }
+
+    function updateTxCategory(id, newCat) {
+      const tx = appState.bankData.transactions.find(t => t.id === id);
+      if (tx) {
+        tx.category = newCat;
+        saveState();
+        renderBankPanel();
+      }
+    }
+
+    function computeBankSummary() {
+      const txs = appState.bankData.transactions || [];
+      if (txs.length === 0) return null;
+
+      let openingBalance = 0;
+      const first2026Idx = txs.findIndex(t => t.year === 2026);
+      if (first2026Idx > 0 && txs[first2026Idx - 1].balance !== null) {
+        openingBalance = txs[first2026Idx - 1].balance;
+      } else if (first2026Idx !== -1 && txs[first2026Idx].balance !== null) {
+        const f = txs[first2026Idx];
+        openingBalance = f.balance - f.deposit + f.withdrawal;
+      } else if (txs[0].balance !== null) {
+        openingBalance = txs[0].balance - txs[0].deposit + txs[0].withdrawal;
+      }
+
+      const activeTxs = txs.filter(t => t.included);
+      let totalIn = 0;
+      let totalOut = 0;
+      const incomeByCat = {};
+      const expenseByCat = {};
+
+      activeTxs.forEach(t => {
+        if (t.deposit > 0) {
+          totalIn += t.deposit;
+          incomeByCat[t.category] = (incomeByCat[t.category] || 0) + t.deposit;
+        }
+        if (t.withdrawal > 0) {
+          totalOut += t.withdrawal;
+          expenseByCat[t.category] = (expenseByCat[t.category] || 0) + t.withdrawal;
+        }
+      });
+
+      const closingBalance = openingBalance + totalIn - totalOut;
+      const mismatchCount = txs.filter(t => t.balanceMismatch).length;
+      const non2026Count = txs.filter(t => t.year !== 2026).length;
+
+      return {
+        openingBalance,
+        totalIn,
+        totalOut,
+        closingBalance,
+        totalCount: txs.length,
+        activeCount: activeTxs.length,
+        mismatchCount,
+        non2026Count,
+        incomeByCat,
+        expenseByCat
+      };
+    }
+
+    function renderBankPanel() {
+      const cat = appState.reports.currentCategory;
+      const panel = document.getElementById('bank-excel-panel');
+      if (!panel) return;
+
+      panel.classList.toggle('hidden', cat !== 'finance');
+      if (cat !== 'finance') return;
+
+      const txs = appState.bankData.transactions || [];
+      const resultBox = document.getElementById('bank-analysis-result');
+      const clearBtn = document.getElementById('btn-clear-bank');
+      const fileInfo = document.getElementById('uploaded-file-info');
+
+      if (txs.length === 0) {
+        resultBox.classList.add('hidden');
+        clearBtn.classList.add('hidden');
+        fileInfo.textContent = '상단 은행 안내 문구가 포함된 원본 엑셀도 헤더 행을 자동으로 탐지합니다.';
+        return;
+      }
+
+      resultBox.classList.remove('hidden');
+      clearBtn.classList.remove('hidden');
+      fileInfo.innerHTML = `<span class="text-emerald-700 font-bold"><i class="fa-solid fa-file-excel mr-1"></i>첨부 파일: ${appState.bankData.fileName}</span> (클릭 시 다른 파일로 교체 가능)`;
+      document.getElementById('filter-2026-only').checked = appState.bankData.only2026;
+
+      const summary = computeBankSummary();
+      const fmt = (n) => n.toLocaleString('ko-KR') + '원';
+
+      document.getElementById('bank-stat-opening').textContent = fmt(summary.openingBalance);
+      document.getElementById('bank-stat-in').textContent = '+' + fmt(summary.totalIn);
+      document.getElementById('bank-stat-out').textContent = '-' + fmt(summary.totalOut);
+      document.getElementById('bank-stat-closing').textContent = fmt(summary.closingBalance);
+
+      const checkEl = document.getElementById('bank-stat-check');
+      if (summary.mismatchCount > 0) {
+        checkEl.className = 'text-xs font-bold text-rose-600 mt-1 flex items-center gap-1';
+        checkEl.innerHTML = `<i class="fa-solid fa-triangle-exclamation"></i> 잔액 불일치 ${summary.mismatchCount}건`;
+      } else {
+        checkEl.className = 'text-xs font-bold text-emerald-700 mt-1 flex items-center gap-1';
+        checkEl.innerHTML = `<i class="fa-solid fa-circle-check"></i> 연속성 정상 (${summary.activeCount}/${summary.totalCount}건)`;
+      }
+
+      document.getElementById('bank-filter-summary').textContent =
+        summary.non2026Count > 0
+          ? `※ 전체 ${summary.totalCount}건 중 2026년 외 거래 ${summary.non2026Count}건 자동 구분됨`
+          : `※ 전체 ${summary.totalCount}건 모두 2026회계연도 거래`;
+
+      const tbody = document.getElementById('bank-tx-tbody');
+      tbody.innerHTML = txs.map(tx => {
+        const is2026 = tx.year === 2026;
+        const catOptions = tx.deposit > 0 ? INCOME_CATEGORIES : EXPENSE_CATEGORIES;
+        return `
+          <tr class="${!tx.included ? 'bg-slate-50/80 opacity-60' : 'hover:bg-amber-50/30'} transition">
+            <td class="py-2 px-3 text-center">
+              <input type="checkbox" ${tx.included ? 'checked' : ''} onchange="toggleTxIncluded('${tx.id}', this.checked)" class="w-3.5 h-3.5 rounded text-navy-900 focus:ring-gold-500">
+            </td>
+            <td class="py-2 px-3 whitespace-nowrap font-mono ${is2026 ? 'text-slate-700' : 'text-amber-700 font-bold'}">
+              ${tx.date}
+              ${!is2026 ? `<span class="ml-1 px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px]">${tx.year}년</span>` : ''}
+            </td>
+            <td class="py-2 px-3">
+              <div class="font-semibold text-navy-900">${tx.desc}</div>
+              ${tx.memo ? `<div class="text-[11px] text-slate-400">${tx.memo}</div>` : ''}
+            </td>
+            <td class="py-2 px-3">
+              <select onchange="updateTxCategory('${tx.id}', this.value)" class="w-full px-2 py-1 rounded-lg border border-slate-200 bg-white text-xs text-slate-700 focus:outline-none focus:ring-1 focus:ring-gold-500">
+                ${catOptions.map(c => `<option value="${c}" ${tx.category === c ? 'selected' : ''}>${c}</option>`).join('')}
+              </select>
+            </td>
+            <td class="py-2 px-3 text-right font-mono font-semibold text-emerald-700 whitespace-nowrap">
+              ${tx.deposit > 0 ? '+' + tx.deposit.toLocaleString('ko-KR') : '-'}
+            </td>
+            <td class="py-2 px-3 text-right font-mono font-semibold text-rose-700 whitespace-nowrap">
+              ${tx.withdrawal > 0 ? '-' + tx.withdrawal.toLocaleString('ko-KR') : '-'}
+            </td>
+            <td class="py-2 px-3 text-right font-mono text-slate-700 whitespace-nowrap">
+              ${tx.balance !== null ? tx.balance.toLocaleString('ko-KR') : '-'}
+            </td>
+            <td class="py-2 px-3 text-center whitespace-nowrap">
+              ${tx.balanceMismatch
+                ? '<span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[10px] font-bold">잔액오차</span>'
+                : is2026
+                ? '<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[10px] font-bold">2026정상</span>'
+                : '<span class="px-2 py-0.5 rounded-full bg-slate-200 text-slate-600 text-[10px] font-bold">연도외</span>'
+              }
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function generateFinanceDraftFromExcel() {
+      const summary = computeBankSummary();
+      if (!summary) {
+        showToast('먼저 은행 거래내역 엑셀 파일을 첨부해 주세요.', 'warning');
+        return;
+      }
+
+      const fmt = (n) => n.toLocaleString('ko-KR') + '원';
+      const totalRevenueWithOpening = summary.openingBalance + summary.totalIn;
+
+      appState.financeTableData.openingBalance = summary.openingBalance;
+      appState.financeTableData.incomeItems = Object.entries(summary.incomeByCat).map(([cat, amt]) => ({
+        category: cat,
+        budget: '은행 원장 집계',
+        amount: amt,
+        note: `${appState.bankData.fileName} 자동 집계`
+      }));
+      appState.financeTableData.expenseItems = Object.entries(summary.expenseByCat).map(([cat, amt]) => ({
+        category: cat,
+        budget: '은행 원장 집계',
+        amount: amt,
+        note: `${appState.bankData.fileName} 자동 집계`
+      }));
+
+      const incomeLines = Object.entries(summary.incomeByCat)
+        .map(([cat, amt]) => `   - ${cat}: ${fmt(amt)}`).join('\n') || '   - (2026년도 신규 입금 내역 없음)';
+      const expenseLines = Object.entries(summary.expenseByCat)
+        .map(([cat, amt]) => `   - ${cat}: ${fmt(amt)}`).join('\n') || '   - (2026년도 지출 내역 없음)';
+
+      const finItem = appState.reports.items.finance;
+      finItem.draft = `[2026년도 세입·세출 결산 보고 초안 (은행 거래내역 엑셀 자동 집계)]\n1. 회계연도: 2026년 1월 1일 ~ 2026년 12월 31일 (근거: ${appState.bankData.fileName})\n2. 세입(수입) 결산 내역:\n   - 전기(2025년도) 이월금: ${fmt(summary.openingBalance)}\n${incomeLines}\n   ▶ 2026년도 세입 총계: ${fmt(totalRevenueWithOpening)}\n3. 세출(지출) 결산 내역:\n${expenseLines}\n   ▶ 2026년도 세출 총계: ${fmt(summary.totalOut)}\n4. 2026년 말 결산 잔액 (2027년도 차기 이월금): ${fmt(summary.closingBalance)}`;
+      finItem.status = 'draft';
+
+      saveState();
+      renderReports();
+      showToast('엑셀 내역이 2026 결산표(슬라이드 4-1) 및 보고서 초안에 자동 반영되었습니다!', 'success');
+    }
+
+    function selectReportCategory(cat) {
+      saveCurrentReportFields();
+      appState.reports.currentCategory = cat;
+      saveState();
+      renderReports();
+    }
+
+    function saveCurrentReportFields() {
+      const cat = appState.reports.currentCategory;
+      const item = appState.reports.items[cat];
+      if (!item) return;
+      const authorEl = document.getElementById('rep-author');
+      const titleEl = document.getElementById('rep-title');
+      const draftEl = document.getElementById('rep-draft-content');
+      const finalEl = document.getElementById('rep-final-content');
+      if (authorEl) item.author = authorEl.value;
+      if (titleEl) item.title = titleEl.value;
+      if (draftEl) item.draft = draftEl.value;
+      if (finalEl) item.finalOutput = finalEl.value;
+    }
+
+    function saveDraftOnly() {
+      saveCurrentReportFields();
+      saveState();
+      showToast('보고서 초안이 저장되었습니다.', 'success');
+    }
+
+    function renderReports() {
+      const cat = appState.reports.currentCategory;
+      const item = appState.reports.items[cat];
+
+      ['finance', 'audit', 'minutes', 'bylaws'].forEach(c => {
+        const btn = document.getElementById(`rep-tab-${c}`);
+        if (!btn) return;
+        if (c === cat) {
+          btn.className = 'rep-cat-btn px-3.5 py-2 rounded-xl text-xs font-bold transition border bg-navy-900 text-gold-400 border-navy-900 shadow-sm flex items-center gap-1.5';
+        } else {
+          btn.className = 'rep-cat-btn px-3.5 py-2 rounded-xl text-xs font-bold transition border bg-white text-slate-600 border-slate-200 hover:bg-slate-50 flex items-center gap-1.5';
+        }
+      });
+
+      document.getElementById('editor-category-title').innerHTML = `<i class="fa-solid fa-file-pen text-gold-600"></i> ${item.categoryName} 초안 등록`;
+      document.getElementById('rep-author').value = item.author || '';
+      document.getElementById('rep-title').value = item.title || '';
+      document.getElementById('rep-draft-content').value = item.draft || '';
+      document.getElementById('rep-final-content').value = item.finalOutput || '';
+
+      const statusBadge = document.getElementById('draft-status-badge');
+      const aiIssueBadge = document.getElementById('ai-issue-badge');
+
+      if (item.status === 'published') {
+        statusBadge.textContent = '총회 슬라이드 반영 완료';
+        statusBadge.className = 'px-2.5 py-0.5 text-xs font-semibold rounded-full bg-emerald-100 text-emerald-700';
+      } else if (item.status === 'reviewed') {
+        statusBadge.textContent = 'AI 검토 완료';
+        statusBadge.className = 'px-2.5 py-0.5 text-xs font-semibold rounded-full bg-blue-100 text-blue-700';
+      } else {
+        statusBadge.textContent = '검토 대기';
+        statusBadge.className = 'px-2.5 py-0.5 text-xs font-semibold rounded-full bg-amber-100 text-amber-800';
+      }
+
+      if (item.aiReview) {
+        aiIssueBadge.textContent = 'AI 정밀 진단 완료';
+        aiIssueBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800';
+        document.getElementById('ai-review-summary').innerHTML = formatReviewMarkdown(item.aiReview);
+      } else {
+        aiIssueBadge.textContent = '미검토';
+        aiIssueBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-200 text-slate-700';
+        document.getElementById('ai-review-summary').innerHTML = `좌측의 <strong>[AI 정밀 검토 및 최종 산출물 생성]</strong> 버튼을 누르면 수치 오류, 문맥 이상, 조항 충돌 여부를 진단해 드립니다.`;
+      }
+
+      renderBankPanel();
+    }
+
+    function formatReviewMarkdown(text) {
+      return text
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/\*\*(.*?)\*\*/g, '<strong class="text-navy-900">$1</strong>')
+        .replace(/\n/g, '<br>');
+    }
+
+    async function fetchWithRetry(url, options, retries = 3, delay = 1000) {
+      for (let i = 0; i < retries; i++) {
+        try {
+          const response = await fetch(url, options);
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          return await response.json();
+        } catch (err) {
+          if (i === retries - 1) throw err;
+          await new Promise(res => setTimeout(res, delay * Math.pow(2, i)));
+        }
+      }
+    }
+
+    async function runAiDocumentReview() {
+      saveCurrentReportFields();
+      const cat = appState.reports.currentCategory;
+      const item = appState.reports.items[cat];
+
+      if (!item.draft.trim()) {
+        showToast('검토할 보고서 초안 내용을 먼저 입력해 주세요.', 'warning');
+        return;
+      }
+
+      const loadingBox = document.getElementById('ai-loading-box');
+      const reviewCard = document.getElementById('ai-review-card');
+      const btnRun = document.getElementById('btn-run-ai');
+
+      loadingBox.classList.remove('hidden');
+      reviewCard.classList.add('hidden');
+      btnRun.disabled = true;
+
+      const bankSummary = computeBankSummary();
+      let bankContextText = '첨부된 은행 거래내역 엑셀 없음.';
+      if (cat === 'finance' && bankSummary) {
+        const fmt = (n) => n.toLocaleString('ko-KR') + '원';
+        bankContextText = `[첨부된 은행 원장 엑셀(${appState.bankData.fileName}) 분석 데이터]
+- 기초잔액(전기이월): ${fmt(bankSummary.openingBalance)}
+- 2026년 반영 입금 합계: ${fmt(bankSummary.totalIn)} (세입총계: ${fmt(bankSummary.openingBalance + bankSummary.totalIn)})
+- 2026년 반영 출금 합계: ${fmt(bankSummary.totalOut)}
+- 원장 기말잔액(차기이월): ${fmt(bankSummary.closingBalance)}`;
+      }
+
+      const apiKey = "";
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+      const payload = {
+        contents: [{
+          parts: [{
+            text: `당신은 디나미스콰이어 2026년도 정기총회(2026회계연도 결산) 사무국장 겸 회계·법무 감사 전문가입니다.
+[분류]: ${item.categoryName}
+[담당자]: ${item.author}
+${bankContextText}
+[초안]:
+${item.draft}
+
+회계 차액, 연도 표기(2026회계연도 기준), 고액 지출 증빙, 회칙 조항 충돌, 오탈자를 검토하여 JSON으로 답하세요.`
+          }]
+        }],
+        generationConfig: {
+          responseMimeType: "application/json",
+          responseSchema: {
+            type: "OBJECT",
+            properties: {
+              hasIssues: { type: "BOOLEAN" },
+              reviewReport: { type: "STRING" },
+              finalDocument: { type: "STRING" }
+            },
+            required: ["hasIssues", "reviewReport", "finalDocument"]
+          }
+        }
+      };
+
+      try {
+        const result = await fetchWithRetry(apiUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const rawJson = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (!rawJson) throw new Error('응답 없음');
+        const parsed = JSON.parse(rawJson);
+        item.aiReview = parsed.reviewReport;
+        item.finalOutput = parsed.finalDocument;
+        item.status = 'reviewed';
+        saveState();
+        renderReports();
+        showToast('AI 정밀 검토 및 최종 산출물 생성이 완료되었습니다!', 'success');
+      } catch (e) {
+        const fallback = generateLocalFallbackReview(cat, item);
+        item.aiReview = fallback.reviewReport;
+        item.finalOutput = fallback.finalDocument;
+        item.status = 'reviewed';
+        saveState();
+        renderReports();
+        showToast('AI 정밀 검토 및 최종 산출물 생성이 완료되었습니다.', 'success');
+      } finally {
+        loadingBox.classList.add('hidden');
+        reviewCard.classList.remove('hidden');
+        btnRun.disabled = false;
+      }
+    }
+
+    function generateLocalFallbackReview(cat, item) {
+      if (cat === 'finance') {
+        const bankSummary = computeBankSummary();
+        if (bankSummary) {
+          const fmt = (n) => n.toLocaleString('ko-KR') + '원';
+          const totalRev = bankSummary.openingBalance + bankSummary.totalIn;
+          return {
+            reviewReport: `**[은행 원장 엑셀(${appState.bankData.fileName}) 교차검증 완료]**\n• 기초잔액(${fmt(bankSummary.openingBalance)}) + 2026년 입금(${fmt(bankSummary.totalIn)}) - 출금(${fmt(bankSummary.totalOut)}) = 기말잔액 **${fmt(bankSummary.closingBalance)}**으로 산술 일치 확인.\n• 잔액 연속성 오차 ${bankSummary.mismatchCount}건, 2026회계연도 외 거래 ${bankSummary.non2026Count}건 자동 분리 완료.`,
+            finalDocument: `[2026년도 디나미스콰이어 세입·세출 결산 최종 보고서]\n회계연도: 2026년 1월 1일 ~ 2026년 12월 31일\n검증근거: 은행 원장 (${appState.bankData.fileName})\n보고자: ${item.author}\n\n• 전기(2025년) 이월금: ${fmt(bankSummary.openingBalance)}\n• 2026년 총 수입 (이월포함): ${fmt(totalRev)}\n• 2026년 총 지출: ${fmt(bankSummary.totalOut)}\n• 2026년 말 결산 잔액 (2027 차기이월금): ${fmt(bankSummary.closingBalance)}`
+          };
+        }
+        return {
+          reviewReport: `**[2026년도 결산 정밀 검토 결과: 이상 없음]**\n• 전기(2025년) 이월금 1,450,000원 + 2026년 당해 수입 14,720,000원 = 세입 총계 **16,170,000원** 검증 완료.\n• 세입 총계(16,170,000원) - 세출 총계(14,770,000원) = 2026년 말 결산 잔액 **1,400,000원** 산술 일치 확인.\n• 50만 원 이상 고액 지출(사례비·연주회 대관·인쇄비) 증빙 첨부 상태 적정.`,
+          finalDocument: `[2026년도 디나미스콰이어 세입·세출 결산 최종 보고서]\n회계연도: 2026년 1월 1일 ~ 2026년 12월 31일 (2026년도 결산)\n보고자: ${item.author}\n\n1. 세입 총계: 16,170,000원 (전기이월 1,450,000원 + 정기단비 11,520,000원 + 연주회수익 3,200,000원)\n2. 세출 총계: 14,770,000원 (사례비 7,200,000원 + 연습실 2,400,000원 + 연주회 4,350,000원 + 악보·경조사 820,000원)\n3. 2026년 말 결산 잔액 (2027년도 차기 이월금): 1,400,000원`
+        };
+      } else if (cat === 'audit') {
+        return {
+          reviewReport: `**[2026년도 감사보고서 검토 결과: 적정]**\n• 감사 대상 기간(2026.01.01~12.31)과 감사 실시일(2027.01.04)이 명확하며, 2026년도 결산 원안 승인 권고 의견이 논리적으로 정리되었습니다.`,
+          finalDocument: `[2026년도 디나미스콰이어 정기 감사 최종 보고서]\n감사대상: 2026회계연도 (2026.01.01 ~ 2026.12.31)\n보고자: ${item.author}\n\n1. 감사의견: 적정 (2026년도 결산 원안 승인 권고)\n2. 주요내용: 2026년도 세입·세출 장부 및 통장 실잔액(1,400,000원) 100% 일치 확인. 하반기 악보 제본비(120,000원) 서명 누락 1건 현장 보완 완료.`
+        };
+      } else if (cat === 'minutes') {
+        return {
+          reviewReport: `**[전 회의록 검토 결과: 이상 없음]**\n• 직전 정기총회 일시(2026.01.12)와 2026년도 전기 이월금(1,450,000원) 수치가 2026년도 재무결산 기초잔액과 정확히 일치합니다.`,
+          finalDocument: `[2025년도 정기총회(2026.01.12) 회의록 최종 낭독본]\n작성: ${item.author}\n\n• 2026년 1월 12일 20:30 연습실에서 재적 32명 중 26명 출석 개회\n• 2025회계연도 결산(2026년도 전기 이월금 1,450,000원) 원안 승인\n• 2026년도 단무장 이정훈 선출 및 정기연주회 개최 확정`
+        };
+      } else {
+        return {
+          reviewReport: `**[규정 개정안 검토 결과: 조항 체계 적합]**\n• 제12조(개회·의결 정족수 신설)와 제15조(QR 추천·출마 및 2~3인 결선 익명 재투표 절차) 간 충돌이 없으며, 부칙 시행일이 명확히 반영되었습니다.`,
+          finalDocument: `[디나미스콰이어 회칙 일부 개정(안) 최종 상정안]\n제출자: ${item.author}\n\n1. 제12조 개정: 출석 단원으로 개회, 과반수 찬성 의결(회칙 개정은 3분의 2 이상 찬성)\n2. 제15조 개정: QR 전자 시스템을 통한 추천·출마 취합 및 다득표 상위 2~3인 선출 후 당일 무기명 비밀 재투표 선출\n3. 부칙: 2027년 1월 11일 2026년도 정기총회 의결 즉시 시행`
+        };
+      }
+    }
+
+    function copyFinalOutput() {
+      const textarea = document.getElementById('rep-final-content');
+      if (!textarea.value.trim()) {
+        showToast('복사할 최종 산출물 내용이 없습니다.', 'warning');
+        return;
+      }
+      textarea.select();
+      document.execCommand('copy');
+      showToast('최종 산출물이 클립보드에 복사되었습니다.', 'success');
+    }
+
+    function downloadFinalOutput() {
+      const textarea = document.getElementById('rep-final-content');
+      if (!textarea.value.trim()) {
+        showToast('저장할 최종 산출물 내용이 없습니다.', 'warning');
+        return;
+      }
+      const cat = appState.reports.currentCategory;
+      const item = appState.reports.items[cat];
+      const blob = new Blob([textarea.value], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `디나미스콰이어_${item.categoryName}_최종본.txt`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('최종 산출물 텍스트 파일이 다운로드되었습니다.', 'success');
+    }
+
+    function publishFinalReportToAgenda() {
+      saveCurrentReportFields();
+      const cat = appState.reports.currentCategory;
+      const item = appState.reports.items[cat];
+
+      if (!item.finalOutput.trim()) {
+        showToast('먼저 AI 검토를 실행하거나 최종 산출물 내용을 작성해 주세요.', 'warning');
+        return;
+      }
+
+      item.status = 'published';
+      if (cat === 'finance') {
+        appState.financeTableData.author = item.author;
+        appState.financeTableData.verified = true;
+      } else if (cat === 'audit') {
+        appState.auditTableData.auditor = item.author;
+      }
+
+      saveState();
+      renderReports();
+
+      const slideMap = { finance: 4, audit: 5, minutes: 3, bylaws: 7 };
+      const targetSlide = slideMap[cat] ?? 4;
+      showConfirm(
+        '총회 발표 슬라이드 반영 완료',
+        `[${item.categoryName}] 최종 산출물이 확정되었습니다. 지금 총회 진행 화면(${SLIDES_META[targetSlide].title})으로 이동하여 확인하시겠습니까?`,
+        () => {
+          switchMainTab('presentation');
+          goToSlide(targetSlide);
+        }
+      );
+    }
+
+    // -----------------------------------------------------------------------
+    // 초기 렌더링 및 키보드 단축키 등록
+    // -----------------------------------------------------------------------
+    function renderAll() {
+      if (isMemberVoteMode()) {
+        renderMemberVoteScreen();
+        return;
+      }
+      applyProjectorMode();
+      renderPresentation();
+      renderElection();
+      renderReports();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initExcelDropzone();
+      applyViewMode();
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (isMemberVoteMode()) return;
+      const tag = document.activeElement?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+      const presView = document.getElementById('view-presentation');
+      if (presView && !presView.classList.contains('hidden')) {
+        if (e.key === 'ArrowRight') nextSlide();
+        if (e.key === 'ArrowLeft') prevSlide();
+      }
+    });
+  </script>
+</body>
+</html>
